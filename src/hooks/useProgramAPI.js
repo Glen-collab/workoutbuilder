@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { getExerciseDefaults } from '../data/exerciseDefaults';
+import { getBuilderToken } from '../utils/mediaApi';
 
 const isLocal = () => window.location.hostname === 'localhost';
 
@@ -62,9 +63,12 @@ export default function useProgramAPI() {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
+        // Read at request time: signing in again in another tab is picked up here,
+        // so an expired login never costs a coach their unsaved program.
+        const token = getBuilderToken();
         const res = await fetch(`${getApiBase()}${endpoint}`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
           body: JSON.stringify(normalizedBody),
           signal: controller.signal,
         });
@@ -77,6 +81,9 @@ export default function useProgramAPI() {
             const body = await res.json();
             serverMsg = body?.message || '';
           } catch { /* non-JSON error body */ }
+          if (res.status === 401) {
+            serverMsg = 'Your login expired. Keep this tab open, sign in again in a new tab, then retry.';
+          }
           const e = new Error(serverMsg || `API error: ${res.status}`);
           e.status = res.status;
           throw e;

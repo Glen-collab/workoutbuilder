@@ -1,3 +1,4 @@
+import { getBuilderToken } from '../../utils/mediaApi';
 import { useState } from 'react';
 
 const API_BASE = (typeof window !== 'undefined' && window.gwbConfig?.platformApiBase)
@@ -70,7 +71,7 @@ export default function SmartImportModal({
     try {
       const r = await fetch(`${API_BASE}/workout/parse-import`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getBuilderToken()}` },
         body: JSON.stringify({
           raw_text: text,
           mode: parseMode,

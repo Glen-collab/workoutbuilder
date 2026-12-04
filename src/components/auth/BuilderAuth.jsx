@@ -14,6 +14,7 @@ const AuthContext = createContext(null);
 export function isTokenExpired(token) {
   try {
     const payload = JSON.parse(atob(token.split('.')[1]));
+    if (!payload?.iat) return true; // issued before 2026-12-04; the server refuses these
     if (!payload?.exp) return false; // no exp claim → let the server decide
     return payload.exp * 1000 <= Date.now();
   } catch {
