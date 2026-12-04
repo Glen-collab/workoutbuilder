@@ -228,6 +228,17 @@ export default function useWorkoutState() {
   }, []);
 
   const updateExerciseInBlock = useCallback((blockId, exerciseIndex, updates) => {
+    // The share of body weight an exercise moves is the coach's number for that
+    // exercise, so typing it once sets it everywhere in this program.
+    if (Object.keys(updates).join() === 'bodyweightPct') {
+      const name = workoutBlocksRef.current.find((b) => b.id === blockId)?.exercises?.[exerciseIndex]?.name;
+      const fill = (blocks) => (blocks || []).map((b) => ({
+        ...b, exercises: (b.exercises || []).map((ex) => (ex?.name === name ? { ...ex, ...updates } : ex)),
+      }));
+      setWorkoutBlocks(fill);
+      setAllWorkouts((prev) => Object.fromEntries(Object.entries(prev).map(([k, blocks]) => [k, fill(blocks)])));
+      return;
+    }
     setWorkoutBlocks((prev) =>
       prev.map((b) => {
         if (b.id !== blockId) return b;
@@ -528,13 +539,17 @@ export default function useWorkoutState() {
     // edit) always flows to the tracker, even if the coach didn't re-touch each
     // sprint exercise. The tracker reads ex.sprintTargetTime (no PB table needed).
     const baked = {};
+    // Added after the coach set its body weight share: pick that number up.
+    const shares = {};
+    Object.values(all).flat().forEach((b) => (b?.exercises || []).forEach((ex) => { if (ex?.bodyweightPct) shares[ex.name] = ex.bodyweightPct; }));
+    const withShare = (ex) => (ex && ex.bodyweightPct === undefined && shares[ex.name] ? { ...ex, bodyweightPct: shares[ex.name] } : ex);
     for (const k of Object.keys(all)) {
       baked[k] = (all[k] || []).map((block) => ({
         ...block,
         exercises: (block.exercises || []).map((ex) =>
           ex && ex.sprintDistance
-            ? { ...ex, sprintTargetTime: computeTargetTime(sprintPBs[ex.sprintDistance] || '', ex.targetPct) }
-            : ex
+            ? { ...withShare(ex), sprintTargetTime: computeTargetTime(sprintPBs[ex.sprintDistance] || '', ex.targetPct) }
+            : withShare(ex)
         ),
       }));
     }

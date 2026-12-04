@@ -511,6 +511,7 @@ export default function ExerciseRow({
                 />
                 <FieldInput label="Calories" value={exercise.calories} onChange={(v) => onUpdate({ calories: v })} placeholder="20" width="64px" />
                 <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" width="72px" />
+                <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
                 <FieldInput label="Rest" value={exercise.rest} onChange={(v) => onUpdate({ rest: v })} placeholder="90s" width="64px" />
                 <TargetRpeField value={exercise.targetRpe} onChange={(v) => onUpdate({ targetRpe: v })} />
               </div>
@@ -571,6 +572,7 @@ export default function ExerciseRow({
                 <FieldInput label="Reps" value={exercise.reps} onChange={(v) => onUpdate({ reps: v })} placeholder="8,6,4" width="80px" />
                 <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
                 <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="135" width="72px" />
+                <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
                 <FieldInput label="Tempo" value={exercise.tempo} onChange={(v) => onUpdate({ tempo: v })} placeholder="3-1-1-0" width="80px" />
                 <FieldWithUnit
                   label="Duration"
@@ -625,6 +627,7 @@ export default function ExerciseRow({
             <FieldInput label="Reps" value={exercise.reps} onChange={(v) => onUpdate({ reps: v })} placeholder="10" width="72px" />
             <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
             <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" width="72px" />
+            <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
             <FieldWithUnit
               label="Duration"
               value={exercise.duration}
