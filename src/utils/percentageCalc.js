@@ -1,30 +1,11 @@
 // Percentage calculation utilities
 import { exerciseCategories } from '../data/exerciseLibrary';
+import { weightFactor } from './exerciseFacts';
 
 // Generate percentage options from 40% to 105% in 2.5% increments
 export const percentageOptions = [];
 for (let i = 40; i <= 105; i += 2.5) {
   percentageOptions.push(i);
-}
-
-// ── Qualifier multiplier map ──
-const QUALIFIER_MULTIPLIER = {
-  '': 1,
-  'total': 1,
-  'together': 1,
-  'each': 2,
-  'each arm': 2,
-  'each leg': 2,
-  'each side': 2,
-  'all one arm first': 2,
-  'all one leg first': 2,
-  'x2 combo': 2,
-  'x3 combo': 3,
-  'x4 combo': 4,
-};
-
-function getQualifierMultiplier(qualifier) {
-  return QUALIFIER_MULTIPLIER[qualifier || ''] ?? 1;
 }
 
 // ── Exercise movement lookup (built once) ──
@@ -89,7 +70,7 @@ export function calculateWeight(percentage, baseMax) {
 
 // Calculate tonnage for a single exercise
 export function calculateExerciseTonnage(exercise, mainMaxes) {
-  const multiplier = getQualifierMultiplier(exercise.qualifier);
+  const multiplier = weightFactor(exercise);
   const isDropSet = exercise.qualifier === 'drop set';
   const isStripSet = exercise.qualifier === 'strip set';
 

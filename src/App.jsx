@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import useWorkoutState from './hooks/useWorkoutState';
 import useProgramAPI from './hooks/useProgramAPI';
 import { suggestBaseMax, isStrengthBlock } from './utils/percentageCalc';
-import { applyExerciseDefaults } from './data/exerciseDefaults';
+import { applyExerciseDefaults, getExerciseDefaults } from './data/exerciseDefaults';
+import { isHold } from './utils/exerciseFacts';
 import { BuilderAuthProvider, useBuilderAuth, BuilderLoginScreen } from './components/auth/BuilderAuth';
 import { CoachVideosProvider, useCoachVideos } from './components/CoachVideosContext';
 import WelcomeScreen from './components/screens/WelcomeScreen';
@@ -245,6 +246,11 @@ function BuilderApp({ builderUser, onLogout }) {
         weight: '',
         sets: [],
       };
+      // Holds and carries start with a time or distance, never "3 sets of 10".
+      const usual = getExerciseDefaults(baseExercise.name);
+      if (usual.duration || usual.distance || isHold(baseExercise.name)) {
+        newExercise = { ...newExercise, reps: '', duration: '', distance: '', ...(usual.duration || usual.distance ? usual : { duration: '30', durationUnit: 'sec' }) };
+      }
     } else {
       newExercise = applyExerciseDefaults({ ...baseExercise, sets: [] });
     }

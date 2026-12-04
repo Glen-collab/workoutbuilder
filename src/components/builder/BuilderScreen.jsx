@@ -3,6 +3,7 @@ import WeekDaySelector from './WeekDaySelector';
 import BlockList from './BlockList';
 import PercentageMaxInputs from '../shared/PercentageMaxInputs';
 import SprintPbsPanel from '../shared/SprintPbsPanel';
+import CheckList from './CheckList';
 import DailySummary from './DailySummary';
 import SmartImportModal from './SmartImportModal';
 
@@ -208,6 +209,8 @@ export default function BuilderScreen({
         mainMaxes={mainMaxes}
         sprintPBs={sprintPBs}
       />
+
+      <CheckList blocks={blocks} allWorkouts={allWorkouts} currentWeek={currentWeek} currentDay={currentDay} />
 
       <DailySummary
         blocks={blocks}

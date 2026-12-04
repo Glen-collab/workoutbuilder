@@ -5,6 +5,7 @@ import AddVideoButton from '../exercises/AddVideoButton';
 import { useCoachVideos } from '../CoachVideosContext';
 import { libraryExerciseByName } from '../../utils/customExercises';
 import { schemePresets, applyScheme } from '../../utils/schemePresets';
+import { dumbbells } from '../../utils/exerciseFacts';
 import { calculateWeight, calculateExerciseTonnage, suggestBaseMax, baseMaxLabels, baseMaxColors } from '../../utils/percentageCalc';
 import { classifyMovement } from '../../data/movementClassification';
 import { SPRINT_DISTANCES, SPRINT_DISTANCE_BY_KEY, SPRINT_INTENSITIES, computeTargetTime } from '../../utils/sprintTargets';
@@ -39,6 +40,21 @@ function FieldInput({ label, value, onChange, placeholder, type = 'text', width 
         style={width ? { width } : { width: '72px' }}
       />
     </div>
+  );
+}
+
+// Two 50s are 100 lb. The name decides at first; the coach can change it.
+function DumbbellSelect({ exercise, onUpdate }) {
+  const count = dumbbells(exercise);
+  if (!count) return null;
+  return (
+    <label className="flex flex-col gap-0.5">
+      <span className="text-[11px] text-gray-400 font-semibold uppercase">Dumbbells</span>
+      <select value={count} onChange={(e) => onUpdate({ dumbbells: e.target.value })} className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none">
+        <option value={1}>1</option>
+        <option value={2}>2</option>
+      </select>
+    </label>
   );
 }
 
@@ -512,6 +528,7 @@ export default function ExerciseRow({
                 <FieldInput label="Calories" value={exercise.calories} onChange={(v) => onUpdate({ calories: v })} placeholder="20" width="64px" />
                 <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" width="72px" />
                 <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
+                <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
                 <FieldInput label="Rest" value={exercise.rest} onChange={(v) => onUpdate({ rest: v })} placeholder="90s" width="64px" />
                 <TargetRpeField value={exercise.targetRpe} onChange={(v) => onUpdate({ targetRpe: v })} />
               </div>
@@ -573,6 +590,7 @@ export default function ExerciseRow({
                 <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
                 <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="135" width="72px" />
                 <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
+                <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
                 <FieldInput label="Tempo" value={exercise.tempo} onChange={(v) => onUpdate({ tempo: v })} placeholder="3-1-1-0" width="80px" />
                 <FieldWithUnit
                   label="Duration"
@@ -628,6 +646,7 @@ export default function ExerciseRow({
             <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
             <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" width="72px" />
             <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
+            <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
             <FieldWithUnit
               label="Duration"
               value={exercise.duration}

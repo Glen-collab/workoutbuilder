@@ -228,9 +228,9 @@ export default function useWorkoutState() {
   }, []);
 
   const updateExerciseInBlock = useCallback((blockId, exerciseIndex, updates) => {
-    // The share of body weight an exercise moves is the coach's number for that
-    // exercise, so typing it once sets it everywhere in this program.
-    if (Object.keys(updates).join() === 'bodyweightPct') {
+    // These are the coach's numbers for the exercise itself, so typing one once
+    // sets it everywhere in this program.
+    if (['bodyweightPct', 'dumbbells'].includes(Object.keys(updates).join())) {
       const name = workoutBlocksRef.current.find((b) => b.id === blockId)?.exercises?.[exerciseIndex]?.name;
       const fill = (blocks) => (blocks || []).map((b) => ({
         ...b, exercises: (b.exercises || []).map((ex) => (ex?.name === name ? { ...ex, ...updates } : ex)),
