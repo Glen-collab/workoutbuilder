@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ExerciseRow from './ExerciseRow';
 import ThemeSelector from './ThemeSelector';
+import AddVideoButton from '../exercises/AddVideoButton';
 
 function getBlockIcon(type) {
   const icons = { theme: '📋', warmup: '🔥', mobility: '🧘', movement: '⚡', 'straight-set': '💪', superset: '🔄', triset: '🔁', circuit: '🎯', conditioning: '🏃', cooldown: '❄️' };
@@ -51,6 +52,8 @@ export default function BlockCard({
   sprintPBs,
 }) {
   const [showThemeSelector, setShowThemeSelector] = useState(false);
+  // Uploads are filed by name, so each intro needs its own.
+  const [introName] = useState(() => `Intro video ${new Date().toLocaleString()}`);
   const color = blockColors[block.type] || '#95a5a6';
   const exercises = block.exercises || [];
   const maxEx = getMaxExercises(block.type);
@@ -109,6 +112,25 @@ export default function BlockCard({
                     Clear
                   </button>
                 )}
+              </div>
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                <div className="text-sm font-semibold text-gray-700 mb-2">Your intro video (up to 10 minutes)</div>
+                {block.video && (
+                  <iframe src={block.video} title="Your intro video" allow="fullscreen" allowFullScreen
+                    className="w-full aspect-video rounded-lg border-none mb-2 bg-black" />
+                )}
+                <div className="flex gap-2 flex-wrap items-center">
+                  <AddVideoButton exercise={{ name: introName }} hasVideo={!!block.video}
+                    onUploaded={(url) => onUpdateBlock(block.id, { video: url })} />
+                  {block.video && (
+                    <button
+                      onClick={() => onUpdateBlock(block.id, { video: '' })}
+                      className="px-2 py-1 text-[12px] font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md cursor-pointer"
+                    >
+                      Remove video
+                    </button>
+                  )}
+                </div>
               </div>
               <ThemeSelector
                 isOpen={showThemeSelector}
