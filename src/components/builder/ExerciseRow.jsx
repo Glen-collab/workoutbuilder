@@ -487,10 +487,13 @@ export default function ExerciseRow({
                   const repsArr = nonWarmupSets.map(s => s.reps).filter(r => r != null && r !== '');
                   const uniq = [...new Set(repsArr.map(String))];
                   const repsStr = uniq.length === 1 ? uniq[0] : repsArr.join(',');
+                  // The set list goes too: left behind, the app showed one rep count and logged
+                  // the other (Glen, 2026-12-08: 3 x 15 with an old 5 under it).
                   onUpdate({
                     isPercentageBased: false,
                     setsCount: exercise.setsCount || String(nonWarmupSets.length || 3),
                     reps: exercise.reps || repsStr || '',
+                    sets: [],
                   });
                 }}
                 className="bg-gray-100 text-gray-700 border border-gray-300 rounded-md px-2.5 py-1 text-xs font-semibold cursor-pointer hover:bg-gray-200"
