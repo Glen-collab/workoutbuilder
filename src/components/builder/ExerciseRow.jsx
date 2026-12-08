@@ -1,3 +1,4 @@
+import { BAND_COLORS, readResistance, writeResistance } from '../../utils/resistance';
 import { useState, useRef, useEffect } from 'react';
 import PercentageSetRow from './PercentageSetRow';
 import CuesPicker from './CuesPicker';
@@ -26,6 +27,39 @@ const QUALIFIER_OPTIONS = [
   { value: 'drop set', label: 'Drop Set' },
   { value: 'strip set', label: 'Strip Set' },
 ];
+
+// Resistance (Glen, 2026-12-08): pounds, kilos, body weight or a band, one box and a menu.
+// Saved as one string the app already reads: "135", "20 kg", "BWT", "Red band".
+function ResistanceInput({ value, onChange, placeholder = '135' }) {
+  const { kind, amount } = readResistance(value);
+  return (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-[11px] text-gray-400 font-semibold uppercase">Resistance</span>
+      <div className="flex gap-1">
+        {kind !== 'bw' && (
+          kind === 'band' ? (
+            <select value={BAND_COLORS.includes(amount) ? amount : ''} onChange={(e) => onChange(writeResistance('band', e.target.value))}
+              className="px-1 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none" style={{ width: '84px' }}>
+              <option value="">Color</option>
+              {BAND_COLORS.map((c) => <option key={c} value={c}>{c}</option>)}
+              {amount && amount !== 'Band' && !BAND_COLORS.includes(amount) && <option value={amount}>{amount}</option>}
+            </select>
+          ) : (
+            <input type="text" value={amount} onChange={(e) => onChange(writeResistance(kind, e.target.value))} placeholder={placeholder === 'BW' ? '135' : placeholder}
+              className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none" style={{ width: '60px' }} />
+          )
+        )}
+        <select value={kind} onChange={(e) => onChange(writeResistance(e.target.value, e.target.value === kind ? amount : (e.target.value === 'lbs' || e.target.value === 'kg') && /^[\d.\-\s]+$/.test(amount) ? amount : ''))}
+          className="px-1 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none bg-white" title="Pounds, kilos, body weight or a band">
+          <option value="lbs">lbs</option>
+          <option value="kg">kg</option>
+          <option value="bw">Body weight</option>
+          <option value="band">Band</option>
+        </select>
+      </div>
+    </div>
+  );
+}
 
 function FieldInput({ label, value, onChange, placeholder, type = 'text', width }) {
   return (
@@ -529,7 +563,7 @@ export default function ExerciseRow({
                   units={DISTANCE_UNITS}
                 />
                 <FieldInput label="Calories" value={exercise.calories} onChange={(v) => onUpdate({ calories: v })} placeholder="20" width="64px" />
-                <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" width="72px" />
+                <ResistanceInput value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" />
                 <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
                 <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
                 <FieldInput label="Rest" value={exercise.rest} onChange={(v) => onUpdate({ rest: v })} placeholder="90s" width="64px" />
@@ -591,7 +625,7 @@ export default function ExerciseRow({
                 <FieldInput label="Sets" value={exercise.setsCount} onChange={(v) => onUpdate({ setsCount: v })} placeholder="3" width="56px" />
                 <FieldInput label="Reps" value={exercise.reps} onChange={(v) => onUpdate({ reps: v })} placeholder="8,6,4" width="80px" />
                 <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
-                <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="135" width="72px" />
+                <ResistanceInput value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="135" />
                 <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
                 <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
                 <FieldInput label="Tempo" value={exercise.tempo} onChange={(v) => onUpdate({ tempo: v })} placeholder="3-1-1-0" width="80px" />
@@ -647,7 +681,7 @@ export default function ExerciseRow({
           <div className="flex gap-2 flex-wrap items-end mb-2">
             <FieldInput label="Reps" value={exercise.reps} onChange={(v) => onUpdate({ reps: v })} placeholder="10" width="72px" />
             <QualifierSelect value={exercise.qualifier} onChange={(v) => onUpdate({ qualifier: v })} />
-            <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" width="72px" />
+            <ResistanceInput value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" />
             <FieldInput label="% of body wt" value={exercise.bodyweightPct} onChange={(v) => onUpdate({ bodyweightPct: v })} placeholder="none" width="92px" />
             <DumbbellSelect exercise={exercise} onUpdate={onUpdate} />
             <FieldWithUnit
@@ -692,7 +726,7 @@ export default function ExerciseRow({
               placeholder="30"
               units={DURATION_UNITS}
             />
-            <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" width="72px" />
+            <ResistanceInput value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="BW" />
           </div>
           <NotesWithCues value={exercise.notes} onChange={(v) => onUpdate({ notes: v })} onOpenCues={() => setShowCues(true)} />
         </>
@@ -733,7 +767,7 @@ export default function ExerciseRow({
               units={SPEED_UNITS}
             />
             <FieldInput label="Calories" value={exercise.calories} onChange={(v) => onUpdate({ calories: v })} placeholder="20" width="64px" />
-            <FieldInput label="Weight" value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" width="72px" />
+            <ResistanceInput value={exercise.weight} onChange={(v) => onUpdate({ weight: v })} placeholder="lbs" />
             <FieldInput label="Incline" value={exercise.incline} onChange={(v) => onUpdate({ incline: v })} placeholder="5%" width="56px" />
             <FieldInput label="Rest" value={exercise.rest} onChange={(v) => onUpdate({ rest: v })} placeholder="90s" width="64px" />
             <TargetRpeField value={exercise.targetRpe} onChange={(v) => onUpdate({ targetRpe: v })} />
