@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { checkProgram } from './utils/checkProgram';
 import useWorkoutState from './hooks/useWorkoutState';
 import useProgramAPI from './hooks/useProgramAPI';
 import { suggestBaseMax, isStrengthBlock } from './utils/percentageCalc';
@@ -270,7 +271,12 @@ function BuilderApp({ builderUser, onLogout }) {
   };
 
   // ── Save Program ──
-  const handleOpenSave = () => setShowSaveModal(true);
+  // A warning, never a block: the trainer can always save (Glen, 2026-12-08).
+  const handleOpenSave = () => {
+    const list = checkProgram(workoutState.getAllWorkoutsForSave().allWorkouts);
+    if (list.length && !window.confirm(`${list.length} ${list.length === 1 ? 'exercise' : 'exercises'} to check:\n\n${list.slice(0, 6).map((f) => `• ${f.name} ${f.problem}`).join('\n')}${list.length > 6 ? `\n…and ${list.length - 6} more` : ''}\n\nSave anyway?`)) return;
+    setShowSaveModal(true);
+  };
 
   const handleSave = async (programInfo) => {
     const data = workoutState.getAllWorkoutsForSave();
