@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ExerciseRow from './ExerciseRow';
+import ClientSees from './ClientSees';
 import ThemeSelector from './ThemeSelector';
 import AddVideoButton from '../exercises/AddVideoButton';
 
@@ -215,8 +216,8 @@ export default function BlockCard({
 
           {/* Exercises list */}
           {block.type !== 'theme' && exercises.map((exercise, idx) => (
+            <div key={exercise.id || idx}>
             <ExerciseRow
-              key={exercise.id || idx}
               exercise={exercise}
               exerciseIndex={idx}
               blockType={block.type}
@@ -230,6 +231,8 @@ export default function BlockCard({
               mainMaxes={mainMaxes}
               sprintPBs={sprintPBs}
             />
+            <ClientSees exercise={exercise} blockType={block.type} mainMaxes={mainMaxes} />
+            </div>
           ))}
 
           {/* Add Exercise button */}

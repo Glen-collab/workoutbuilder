@@ -45,7 +45,7 @@ function ResistanceInput({ value, onChange, placeholder = '135' }) {
               {amount && amount !== 'Band' && !BAND_COLORS.includes(amount) && <option value={amount}>{amount}</option>}
             </select>
           ) : (
-            <input type="text" value={amount} onChange={(e) => onChange(writeResistance(kind, e.target.value))} placeholder={placeholder === 'BW' ? '135' : placeholder}
+            <input type="text" value={amount} onChange={(e) => onChange(writeResistance(kind, e.target.value))} placeholder=""
               className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none" style={{ width: '60px' }} />
           )
         )}
@@ -69,7 +69,7 @@ function FieldInput({ label, value, onChange, placeholder, type = 'text', width 
         type={type}
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
+        placeholder=""
         className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none"
         style={width ? { width } : { width: '72px' }}
       />
@@ -149,7 +149,7 @@ function FieldWithUnit({ label, value, unit, onChangeValue, onChangeUnit, placeh
           type="text"
           value={value || ''}
           onChange={(e) => onChangeValue(e.target.value)}
-          placeholder={placeholder}
+          placeholder=""
           className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none"
           style={{
             width: valueWidth,
