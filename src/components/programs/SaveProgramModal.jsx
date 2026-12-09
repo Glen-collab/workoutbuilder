@@ -131,6 +131,9 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
           </span>
         </div>
 
+        {builderUser?.studio ? (
+          <p className="text-sm text-gray-400">Saves to <b className="text-gray-200">{builderUser.studio_name}</b>, as {builderUser.email}. It goes on the studio's iPad.</p>
+        ) : <>
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">Trainer Email</label>
           <input
@@ -152,6 +155,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
             placeholder="cc@email.com"
           />
         </div>
+        </>}
 
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">

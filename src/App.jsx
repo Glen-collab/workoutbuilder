@@ -570,7 +570,7 @@ function BuilderApp({ builderUser, onLogout }) {
           onGoToDashboard={handleGoToDashboard}
           onGoToApp={handleGoToApp}
           onExitOverrideMode={overrideContext ? handleExitOverrideMode : null}
-          onSaveTravel={overrideContext ? null : handleOpenTravelSave}
+          onSaveTravel={overrideContext || builderUser?.studio ? null : handleOpenTravelSave}
           onProgressions={handleGoToProgressions}
           onVolume={handleGoToVolume}
           onCnsLoad={handleGoToCnsLoad}

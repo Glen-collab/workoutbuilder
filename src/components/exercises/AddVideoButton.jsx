@@ -157,6 +157,7 @@ export default function AddVideoButton({ exercise, onUploaded, hasVideo = false 
 
 // ── One-time Video Use Agreement (ported from coach-platform VideoWaiverModal) ──
 function VideoWaiverModal({ onAccept, onCancel }) {
+  const studioName = (() => { try { return JSON.parse(localStorage.getItem('bsa_builder_auth') || '{}').studio_name; } catch { return null; } })();
   const [checked, setChecked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState('');
@@ -200,6 +201,14 @@ function VideoWaiverModal({ onAccept, onCancel }) {
             You may remove individual videos at any time, but Be Strong Again's license to copies already
             incorporated into training programs, materials, or marketing produced prior to removal survives.
           </p>
+          {studioName && (
+            /* Studio trainers (Glen, 2026-12-08). DRAFT wording: Glen to approve. */
+            <p className="mb-2.5">
+              Videos you add while signed in for <b>{studioName}</b> are also <b>{studioName}</b>'s to keep and use
+              for its trainers and clients, and they stay with the studio if you stop training there. The license to
+              Be Strong Again above applies to them as well.
+            </p>
+          )}
           <p className="mb-2.5">
             Be Strong Again may flag or remove uploads at its sole discretion for quality, safety, or
             compliance reasons. This Agreement is governed by the laws of the State of Wisconsin.

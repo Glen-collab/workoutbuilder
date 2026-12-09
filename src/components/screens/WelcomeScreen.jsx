@@ -14,7 +14,9 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
       <div className="bg-white rounded-2xl shadow-lg px-8 py-12 max-w-md w-full text-center">
         {builderUser && (
           <div className="flex justify-between items-center mb-4">
-            <span className="text-sm text-gray-500">{builderUser.first_name} ({builderUser.role})</span>
+            <span className="text-sm text-gray-500">{builderUser.studio
+              ? <>{builderUser.first_name} · building for <b>{builderUser.studio_name}</b></>
+              : <>{builderUser.first_name} ({builderUser.role})</>}</span>
             {onLogout && <button onClick={onLogout} className="text-sm text-gray-400 hover:text-gray-600 cursor-pointer bg-transparent border-none">Logout</button>}
           </div>
         )}
@@ -54,19 +56,22 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
               </span>
             </button>
           )}
-          <button
+          {/* A studio trainer (Glen, 2026-12-08) builds programs for the studio's iPad, nothing else:
+              videos yes (they're the studio's, and Glen's by the video agreement);
+              travel workouts and the coach platform are Glen's. */}
+          {!builderUser?.studio && <button
             className="w-full bg-gradient-to-br from-orange-500 to-orange-600 text-white border-none rounded-xl py-3 px-7 text-base font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-90"
             onClick={onManageTravelWorkouts}
           >
             Travel Workouts
-          </button>
+          </button>}
         </div>
-        <a
+        {!builderUser?.studio && <a
           href="https://app.bestrongagain.com"
           className="inline-block mt-6 text-sm text-gray-400 hover:text-[#667eea] transition-colors duration-200 no-underline"
         >
           ← Coach Platform
-        </a>
+        </a>}
       </div>
     </div>
   );
