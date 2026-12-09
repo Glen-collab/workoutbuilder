@@ -62,10 +62,12 @@ function parseRepsTotal(reps, setsCount) {
   return isNaN(num) ? 0 : num * (setsCount || 1);
 }
 
-// Calculate weight from percentage of max, rounded to nearest 5 lbs
+// Percentage of max, on the nearest weight ending in 5 (195, 205, 215...), halfway up: the
+// same rule as the app and website (WorkoutTracker trackerHelpers; Glen, 2026-12-09).
 export function calculateWeight(percentage, baseMax) {
   const weight = (baseMax * percentage) / 100;
-  return Math.round(weight / 5) * 5;
+  if (!(weight > 0)) return 0;
+  return Math.round((weight - 5) / 10) * 10 + 5;
 }
 
 // Calculate tonnage for a single exercise
