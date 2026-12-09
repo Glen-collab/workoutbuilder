@@ -66,12 +66,7 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
             Travel Workouts
           </button>}
         </div>
-        {!builderUser?.studio && <a
-          href="https://app.bestrongagain.com/dashboard"
-          className="inline-block mt-6 text-sm text-gray-400 hover:text-[#1d6fe8] transition-colors duration-200 no-underline"
-        >
-          ← Coach Platform
-        </a>}
+        {/* The way back is the strip at the top of every page now. */}
       </div>
     </div>
   );

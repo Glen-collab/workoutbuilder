@@ -21,6 +21,7 @@ import PreMadeWorkoutPicker from './components/builder/PreMadeWorkoutPicker';
 import ProgressionView from './components/builder/ProgressionView';
 import VolumeView from './components/builder/VolumeView';
 import CnsLoadView from './components/builder/CnsLoadView';
+import BsaStrip from './components/BsaStrip';
 
 export default function App() {
   return (
@@ -83,11 +84,14 @@ function BuilderApp({ builderUser, onLogout }) {
     return () => window.removeEventListener('beforeunload', handler);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A studio's trainer goes back to /gyms/build; the owner and every other coach to their dashboard.
+  const dashboardUrl = builderUser?.studio && !builderUser?.studio_owner
+    ? 'https://app.bestrongagain.com/gyms/build' : 'https://app.bestrongagain.com/dashboard';
   const handleGoToApp = () => {
     if (isDirty() && !window.confirm('You have unsaved changes in this program. Leave and go back to the app anyway?')) return;
     bypassUnloadRef.current = true; // don't double-prompt via beforeunload
     // The bare address is the $20 sales page for a signed-in coach (Glen, 2026-12-09).
-    window.location.href = builderUser?.studio ? 'https://app.bestrongagain.com/gyms/build' : 'https://app.bestrongagain.com/dashboard';
+    window.location.href = dashboardUrl;
   };
 
   // Override mode (launched from trainer dashboard)
@@ -547,6 +551,9 @@ function BuilderApp({ builderUser, onLogout }) {
 
   return (
     <>
+      {/* A studio's trainer has no dashboard: the lion only, no way "back" to a sign-in page. */}
+      <BsaStrip href={builderUser?.studio && !builderUser?.studio_owner ? null : dashboardUrl}
+        onBack={(e) => { e.preventDefault(); handleGoToApp(); }} />
       {screen === 'welcome' && (
         <WelcomeScreen onNewProgram={handleBuildNew} onManagePrograms={() => setShowManageModal(true)} onManageTravelWorkouts={() => setShowManageTravelModal(true)} onManageVideos={builderUser ? () => setShowVideoLibrary(true) : null} builderUser={builderUser} onLogout={onLogout} />
       )}
@@ -569,7 +576,7 @@ function BuilderApp({ builderUser, onLogout }) {
           overrideSaveStatus={overrideSaveStatus}
           onRevertOverride={overrideContext ? handleRevertOverride : null}
           onGoToDashboard={handleGoToDashboard}
-          onGoToApp={handleGoToApp}
+         
           onExitOverrideMode={overrideContext ? handleExitOverrideMode : null}
           onSaveTravel={overrideContext || builderUser?.studio ? null : handleOpenTravelSave}
           onProgressions={handleGoToProgressions}
