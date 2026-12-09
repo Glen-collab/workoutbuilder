@@ -101,7 +101,7 @@ export default function BlockCard({
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowThemeSelector(true)}
-                  className="px-4 py-2 text-[13px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+                  className="px-4 py-2 text-[13px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
                 >
                   Theme Picker
                 </button>
@@ -239,7 +239,7 @@ export default function BlockCard({
           {block.type !== 'theme' && (
             <button
               onClick={canAdd ? () => onAddExercise(block.id, block.type) : undefined}
-              className={`bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg px-4.5 py-2.5 text-sm font-semibold cursor-pointer mt-2.5 ${!canAdd ? 'opacity-40 cursor-not-allowed' : ''}`}
+              className={`bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg px-4.5 py-2.5 text-sm font-semibold cursor-pointer mt-2.5 ${!canAdd ? 'opacity-40 cursor-not-allowed' : ''}`}
               disabled={!canAdd}
             >
               + Add Exercise {maxEx < 999 ? `(${exercises.length}/${maxEx})` : ''}

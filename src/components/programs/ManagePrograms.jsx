@@ -119,7 +119,7 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
     <Modal isOpen={isOpen} onClose={onClose} title="Manage Programs" maxWidth="560px">
       <div className="flex gap-2.5 mb-3">
         <input
-          className="flex-1 px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none focus:border-[#667eea] transition-colors"
+          className="flex-1 px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none focus:border-[#1d6fe8] transition-colors"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -127,7 +127,7 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
           onKeyDown={handleKeyDown}
         />
         <button
-          className={`py-3 px-5 text-sm font-bold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg whitespace-nowrap transition-opacity ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-90'}`}
+          className={`py-3 px-5 text-sm font-bold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg whitespace-nowrap transition-opacity ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-90'}`}
           onClick={handleSearch}
           disabled={loading}
         >
@@ -142,8 +142,8 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
               onClick={() => setSortBy(s)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                 sortBy === s
-                  ? 'bg-[#667eea] text-white border-[#667eea]'
-                  : 'bg-transparent text-gray-400 border-white/10 hover:border-[#667eea]'
+                  ? 'bg-[#1d6fe8] text-white border-[#1d6fe8]'
+                  : 'bg-transparent text-gray-400 border-white/10 hover:border-[#1d6fe8]'
               }`}
             >
               {s === 'recent' ? 'Recent' : s === 'name' ? 'A-Z' : 'Oldest'}
@@ -193,7 +193,7 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
                     <span className="text-gray-400 text-[11px] w-3 shrink-0">{isExpanded ? '▾' : '▸'}</span>
                     <span className="text-[15px] font-bold text-gray-200 truncate">{group.name}</span>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#a78bfa] bg-[#667eea]/15 border border-[#667eea]/30 rounded-full px-2 py-0.5 shrink-0">
+                  <span className="text-[11px] font-semibold text-[#93c5fd] bg-[#1d6fe8]/15 border border-[#1d6fe8]/30 rounded-full px-2 py-0.5 shrink-0">
                     {group.items.length} phases
                   </span>
                 </button>
@@ -237,7 +237,7 @@ function PhaseRow({ program, onLoadProgram, onDelete, deleting = false, armed = 
             {primary}
           </span>
           {!compact && program.nickname && (
-            <span className="text-[13px] font-medium text-[#a78bfa]">· {program.nickname}</span>
+            <span className="text-[13px] font-medium text-[#93c5fd]">· {program.nickname}</span>
           )}
         </div>
         <div className="text-xs text-gray-500 flex gap-3">
@@ -268,7 +268,7 @@ function PhaseRow({ program, onLoadProgram, onDelete, deleting = false, armed = 
         ) : (
           <>
             <button
-              className="py-2 px-[18px] text-[13px] font-bold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
+              className="py-2 px-[18px] text-[13px] font-bold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
               onClick={() => onLoadProgram(program)}
             >
               Load

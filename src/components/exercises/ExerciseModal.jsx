@@ -428,7 +428,7 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
                     return (
                       <div key={pkey}>
                         <div
-                          className="flex items-center justify-between py-3 px-4 bg-white rounded-[10px] shadow-sm cursor-pointer transition-all duration-150 hover:bg-purple-50 hover:shadow-md"
+                          className="flex items-center justify-between py-3 px-4 bg-white rounded-[10px] shadow-sm cursor-pointer transition-all duration-150 hover:bg-blue-50 hover:shadow-md"
                         >
                           <div className="flex-1" onClick={() => handleSelect(ex)}>
                             <p className="text-[14px] font-semibold text-gray-700 m-0">{ex.name}</p>
@@ -465,7 +465,7 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
           return (
             <div className="p-4">
               <div className="flex items-center gap-3 mb-3">
-                <button className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setTkdBelt(null)}>←</button>
+                <button className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setTkdBelt(null)}>←</button>
                 <h3 className="text-lg font-bold text-gray-700 m-0">{beltLabel}</h3>
               </div>
               {renderSection('Form', curr.form)}
@@ -479,14 +479,14 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
         return (
           <div className="p-4">
             <div className="flex items-center gap-3 mb-4">
-              <button className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => { setMaCategory(null); setTkdBelt(null); }}>←</button>
+              <button className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => { setMaCategory(null); setTkdBelt(null); }}>←</button>
               <h3 className="text-lg font-bold text-gray-700 m-0">TKD Curriculum — Pick a Belt</h3>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {TKD_BELT_LADDER.map((b) => (
                 <button
                   key={b.key}
-                  className="py-3 px-3 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-700 shadow-sm transition-all duration-150 hover:border-[#667eea] hover:text-[#667eea] hover:shadow-md"
+                  className="py-3 px-3 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-700 shadow-sm transition-all duration-150 hover:border-[#1d6fe8] hover:text-[#1d6fe8] hover:shadow-md"
                   onClick={() => setTkdBelt(b.key)}
                 >
                   {b.label}
@@ -519,14 +519,14 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
         return (
           <div className="p-4">
             <div className="flex items-center gap-3 mb-4">
-              <button className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setMaCategory(null)}>←</button>
+              <button className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setMaCategory(null)}>←</button>
               <h3 className="text-lg font-bold text-gray-700 m-0">{cat?.label || maCategory}</h3>
             </div>
             <div className="flex flex-wrap gap-2.5">
               {Object.entries(subcats).map(([key, sub]) => (
                 <button
                   key={key}
-                  className="py-3 px-5 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-600 shadow-sm transition-all duration-150 hover:border-[#667eea] hover:text-[#667eea] hover:shadow-md"
+                  className="py-3 px-5 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-600 shadow-sm transition-all duration-150 hover:border-[#1d6fe8] hover:text-[#1d6fe8] hover:shadow-md"
                   onClick={() => setMaSubcategory(key)}
                 >
                   {sub.label || key.replace(/_/g, ' ')}
@@ -543,7 +543,7 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
           {maGroups.map((mg) => (
             <button
               key={mg.key}
-              className="flex flex-col items-center justify-center py-5 px-3 bg-white border-none rounded-xl shadow-sm cursor-pointer transition-all duration-150 min-h-[90px] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#667eea]/30"
+              className="flex flex-col items-center justify-center py-5 px-3 bg-white border-none rounded-xl shadow-sm cursor-pointer transition-all duration-150 min-h-[90px] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#1d6fe8]/30"
               onClick={() => setMaCategory(mg.key)}
             >
               <span className="text-[28px] mb-2">{mg.emoji}</span>
@@ -581,18 +581,18 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
           return (
             <div className="p-4">
               <div className="flex items-center gap-3 mb-4">
-                <button className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setSelectedCategory(null)}>←</button>
+                <button className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={() => setSelectedCategory(null)}>←</button>
                 <h3 className="text-lg font-bold text-gray-700 m-0">{catTitle}</h3>
               </div>
               <div className="flex flex-col gap-2.5">
                 {Object.entries(cat.subcategories).map(([key, sub]) => (
                   <button
                     key={key}
-                    className="flex items-center justify-between py-4 px-[18px] bg-white border-none rounded-[10px] shadow-sm cursor-pointer w-full text-left transition-all duration-150 hover:bg-purple-50 hover:shadow-md"
+                    className="flex items-center justify-between py-4 px-[18px] bg-white border-none rounded-[10px] shadow-sm cursor-pointer w-full text-left transition-all duration-150 hover:bg-blue-50 hover:shadow-md"
                     onClick={() => setMovementSub(key)}
                   >
                     <span className="text-[15px] font-semibold text-gray-700">{sub.label || key.replace(/_/g, ' ')}</span>
-                    <span className="text-[13px] font-medium text-gray-400 bg-purple-50 px-2.5 py-1 rounded-xl">{(sub.exercises || []).length} drills</span>
+                    <span className="text-[13px] font-medium text-gray-400 bg-blue-50 px-2.5 py-1 rounded-xl">{(sub.exercises || []).length} drills</span>
                   </button>
                 ))}
               </div>
@@ -705,8 +705,8 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4" onClick={handleClose}>
-      <div className="bg-purple-50 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="bg-gradient-to-br from-[#667eea] to-[#764ba2] px-5 py-4 flex items-center justify-between">
+      <div className="bg-blue-50 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] px-5 py-4 flex items-center justify-between">
           <h3 className="text-white text-lg font-bold m-0">Select Exercise</h3>
           <button className="bg-white/20 border-none text-white text-lg w-[34px] h-[34px] rounded-full cursor-pointer flex items-center justify-center hover:bg-white/30 transition" onClick={handleClose}>✕</button>
         </div>
@@ -714,15 +714,15 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
         {isStrength && (
           <div className="flex bg-gray-100 border-b border-gray-200">
             <button
-              className={`flex-1 py-2.5 text-sm font-bold border-none cursor-pointer transition-colors ${activeTab === 'strength' ? 'bg-white text-[#667eea] border-b-2 border-[#667eea]' : 'bg-transparent text-gray-500 hover:text-gray-700'}`}
-              style={activeTab === 'strength' ? { borderBottom: '3px solid #667eea' } : {}}
+              className={`flex-1 py-2.5 text-sm font-bold border-none cursor-pointer transition-colors ${activeTab === 'strength' ? 'bg-white text-[#1d6fe8] border-b-2 border-[#1d6fe8]' : 'bg-transparent text-gray-500 hover:text-gray-700'}`}
+              style={activeTab === 'strength' ? { borderBottom: '3px solid #1d6fe8' } : {}}
               onClick={() => { setActiveTab('strength'); setMaCategory(null); setMaSubcategory(null); setTkdBelt(null); }}
             >
               💪 Strength
             </button>
             <button
-              className={`flex-1 py-2.5 text-sm font-bold border-none cursor-pointer transition-colors ${activeTab === 'martialArts' ? 'bg-white text-[#667eea]' : 'bg-transparent text-gray-500 hover:text-gray-700'}`}
-              style={activeTab === 'martialArts' ? { borderBottom: '3px solid #667eea' } : {}}
+              className={`flex-1 py-2.5 text-sm font-bold border-none cursor-pointer transition-colors ${activeTab === 'martialArts' ? 'bg-white text-[#1d6fe8]' : 'bg-transparent text-gray-500 hover:text-gray-700'}`}
+              style={activeTab === 'martialArts' ? { borderBottom: '3px solid #1d6fe8' } : {}}
               onClick={() => { setActiveTab('martialArts'); setSelectedMuscleGroup(null); setSelectedSubcategory(null); }}
             >
               🥋 Martial Arts
@@ -731,7 +731,7 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
         )}
         <div className="px-4 py-3 bg-white border-b border-gray-200">
           <input
-            className="w-full px-3.5 py-2.5 border-2 border-gray-200 rounded-lg text-sm outline-none focus:border-[#667eea] transition-colors"
+            className="w-full px-3.5 py-2.5 border-2 border-gray-200 rounded-lg text-sm outline-none focus:border-[#1d6fe8] transition-colors"
             type="text"
             placeholder={activeTab === 'martialArts' ? 'Search kicks, combos, techniques...' : 'Search exercises...'}
             value={searchTerm}
@@ -741,7 +741,7 @@ export default function ExerciseModal({ isOpen, onClose, blockType, onSelectExer
           <div className="flex gap-2 mt-2.5">
             <button
               onClick={() => handleSelect({ name: 'Write Your Own Exercise', isUserDefined: true, userDefinedKind: 'strength', equipment: [], movement: [], intent: [], contraindications: [], youtube: '' })}
-              className="flex-1 py-2.5 px-2 text-[12.5px] font-bold rounded-lg border-2 border-[#667eea] text-[#667eea] bg-white cursor-pointer hover:bg-[#667eea] hover:text-white transition-colors"
+              className="flex-1 py-2.5 px-2 text-[12.5px] font-bold rounded-lg border-2 border-[#1d6fe8] text-[#1d6fe8] bg-white cursor-pointer hover:bg-[#1d6fe8] hover:text-white transition-colors"
             >
               ✏️ Write Your Own Exercise
             </button>

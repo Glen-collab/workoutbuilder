@@ -28,7 +28,7 @@ export default function BlockList({
           <p className="text-sm text-gray-400 m-0">Add your first block to start building the workout.</p>
         </div>
         <button
-          className="flex items-center justify-center gap-2 w-full py-3.5 text-[15px] font-semibold bg-white text-[#667eea] border-2 border-dashed border-gray-300 rounded-xl cursor-pointer transition-colors duration-200 hover:border-[#667eea]"
+          className="flex items-center justify-center gap-2 w-full py-3.5 text-[15px] font-semibold bg-white text-[#1d6fe8] border-2 border-dashed border-gray-300 rounded-xl cursor-pointer transition-colors duration-200 hover:border-[#1d6fe8]"
           onClick={onAddBlock}
         >
           + Add Block
@@ -61,7 +61,7 @@ export default function BlockList({
         />
       ))}
       <button
-        className="flex items-center justify-center gap-2 w-full py-3.5 text-[15px] font-semibold bg-white text-[#667eea] border-2 border-dashed border-gray-300 rounded-xl cursor-pointer transition-colors duration-200 hover:border-[#667eea]"
+        className="flex items-center justify-center gap-2 w-full py-3.5 text-[15px] font-semibold bg-white text-[#1d6fe8] border-2 border-dashed border-gray-300 rounded-xl cursor-pointer transition-colors duration-200 hover:border-[#1d6fe8]"
         onClick={onAddBlock}
       >
         + Add Block

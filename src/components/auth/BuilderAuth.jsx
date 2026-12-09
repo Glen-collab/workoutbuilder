@@ -122,7 +122,7 @@ export function BuilderLoginScreen({ onLogin }) {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#667eea] to-[#764ba2] p-5">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] p-5">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
         <div className="text-center mb-6">
           <div className="text-4xl mb-3">&#128221;</div>
@@ -140,7 +140,7 @@ export function BuilderLoginScreen({ onLogin }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#667eea] transition mb-4 box-border"
+            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#1d6fe8] transition mb-4 box-border"
             placeholder="your@email.com"
             required
           />
@@ -150,7 +150,7 @@ export function BuilderLoginScreen({ onLogin }) {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#667eea] transition mb-6 box-border"
+            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#1d6fe8] transition mb-6 box-border"
             placeholder="Your password"
             required
           />
@@ -158,7 +158,7 @@ export function BuilderLoginScreen({ onLogin }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white font-semibold rounded-xl text-base cursor-pointer disabled:opacity-50 border-none"
+            className="w-full py-3 bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white font-semibold rounded-xl text-base cursor-pointer disabled:opacity-50 border-none"
           >
             {submitting ? 'Logging in...' : 'Log In'}
           </button>

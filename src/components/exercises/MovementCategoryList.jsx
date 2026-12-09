@@ -6,7 +6,7 @@ export default function MovementCategoryList({ categories, onSelectCategory, tit
   return (
     <div className="p-4">
       {onBack && (
-        <button className="text-sm text-indigo-500 font-semibold mb-3 bg-transparent border-none cursor-pointer px-0" onClick={onBack}>← Back</button>
+        <button className="text-sm text-blue-500 font-semibold mb-3 bg-transparent border-none cursor-pointer px-0" onClick={onBack}>← Back</button>
       )}
       {title && <h3 className="text-lg font-bold text-gray-700 mb-4 mt-0">{title}</h3>}
       <div className="flex flex-col gap-2.5">
@@ -27,11 +27,11 @@ export default function MovementCategoryList({ categories, onSelectCategory, tit
           return (
             <button
               key={key}
-              className="flex items-center justify-between py-4 px-[18px] bg-white border-none rounded-[10px] shadow-sm cursor-pointer w-full text-left transition-all duration-150 hover:bg-purple-50 hover:shadow-md"
+              className="flex items-center justify-between py-4 px-[18px] bg-white border-none rounded-[10px] shadow-sm cursor-pointer w-full text-left transition-all duration-150 hover:bg-blue-50 hover:shadow-md"
               onClick={() => onSelectCategory(key)}
             >
               <span className="text-[15px] font-semibold text-gray-700 capitalize">{label}</span>
-              <span className="text-[13px] font-medium text-gray-400 bg-purple-50 px-2.5 py-1 rounded-xl">{exerciseCount} exercises</span>
+              <span className="text-[13px] font-medium text-gray-400 bg-blue-50 px-2.5 py-1 rounded-xl">{exerciseCount} exercises</span>
             </button>
           );
         })}

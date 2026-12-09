@@ -194,12 +194,12 @@ export default function SmartImportModal({
                     ? "Paste ONE template day. Claude will use it as the seed and design the rest of the week to match."
                     : "Paste a workout here (GPT response, magazine page, your own scribbles)…"
                 }
-                className="w-full min-h-[220px] p-3 border border-gray-300 rounded-xl text-[14px] font-mono leading-snug focus:outline-none focus:border-[#667eea] focus:ring-2 focus:ring-[#667eea]/20"
+                className="w-full min-h-[220px] p-3 border border-gray-300 rounded-xl text-[14px] font-mono leading-snug focus:outline-none focus:border-[#1d6fe8] focus:ring-2 focus:ring-[#1d6fe8]/20"
                 disabled={busy}
               />
 
               <details className="text-[12px] text-gray-600">
-                <summary className="cursor-pointer font-semibold text-[#667eea]">Formatting hints</summary>
+                <summary className="cursor-pointer font-semibold text-[#1d6fe8]">Formatting hints</summary>
                 <pre className="whitespace-pre-wrap mt-2 bg-gray-50 p-3 rounded-lg">{HINTS}</pre>
               </details>
 
@@ -218,7 +218,7 @@ export default function SmartImportModal({
                   Cancel
                 </button>
                 <button
-                  className="px-5 py-2.5 text-[14px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="px-5 py-2.5 text-[14px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
                   onClick={parse}
                   disabled={busy || !text.trim()}
                 >
@@ -256,7 +256,7 @@ function ModeCard({ active, title, sub, onClick }) {
       className={
         "text-left p-3 rounded-xl border transition-all " +
         (active
-          ? "border-[#667eea] bg-indigo-50 ring-2 ring-[#667eea]/20"
+          ? "border-[#1d6fe8] bg-blue-50 ring-2 ring-[#1d6fe8]/20"
           : "border-gray-200 bg-white hover:border-gray-300")
       }
     >
@@ -301,7 +301,7 @@ function ImportPreview({
               className={
                 "px-3 py-1.5 rounded-lg text-[12px] font-semibold whitespace-nowrap transition-colors " +
                 (i === activeDayIdx
-                  ? "bg-[#667eea] text-white"
+                  ? "bg-[#1d6fe8] text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200")
               }
             >
@@ -315,7 +315,7 @@ function ImportPreview({
         {(day.blocks || []).map((b, i) => (
           <div key={i} className="border border-gray-200 rounded-xl p-3">
             <div className="flex justify-between items-center mb-2">
-              <span className="font-semibold text-[13px] text-[#667eea] uppercase tracking-wide">
+              <span className="font-semibold text-[13px] text-[#1d6fe8] uppercase tracking-wide">
                 {b.type}{b.circuitType ? ` · ${b.circuitType}` : ''}
                 {b.timeLimit ? ` · ${b.timeLimit} min` : ''}
                 {b.rounds ? ` · ${b.rounds} rounds` : ''}
@@ -404,7 +404,7 @@ function ImportPreview({
           Edit Text
         </button>
         <button
-          className="px-5 py-2.5 text-[14px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white rounded-xl hover:opacity-90 transition-opacity"
+          className="px-5 py-2.5 text-[14px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white rounded-xl hover:opacity-90 transition-opacity"
           onClick={onAccept}
         >
           {isMulti ? `Add ${days.length} Days` : (appendOrReplace === 'replace' ? 'Replace Day' : 'Add Blocks')}

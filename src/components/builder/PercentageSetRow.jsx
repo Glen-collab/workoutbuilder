@@ -81,14 +81,14 @@ export default function PercentageSetRow({ set, setIndex, baseMax, onUpdate, onD
           {/* Percentage button */}
           <button
             onClick={() => setShowPicker(true)}
-            className="px-3.5 py-1.5 rounded-lg border-2 border-[#667eea] text-sm font-bold bg-gradient-to-br from-[#667eea]/[0.08] to-[#764ba2]/[0.08] text-[#667eea] cursor-pointer transition-all duration-150 min-w-[65px] text-center"
+            className="px-3.5 py-1.5 rounded-lg border-2 border-[#1d6fe8] text-sm font-bold bg-gradient-to-br from-[#1d6fe8]/[0.08] to-[#0b3d91]/[0.08] text-[#1d6fe8] cursor-pointer transition-all duration-150 min-w-[65px] text-center"
             title="Tap to change percentage"
           >
             {set.percentage || 70}%
           </button>
 
           {/* Calculated weight */}
-          <span className="text-[13px] font-semibold text-[#667eea] min-w-[70px]">= {calcLbs} lbs</span>
+          <span className="text-[13px] font-semibold text-[#1d6fe8] min-w-[70px]">= {calcLbs} lbs</span>
 
           {/* Unlock to manual */}
           <button

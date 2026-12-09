@@ -126,7 +126,7 @@ export default function AddVideoButton({ exercise, onUploaded, hasVideo = false 
           className={`rounded-md px-2 py-1 text-[12px] cursor-pointer font-semibold transition-colors ${
             hasVideo
               ? 'border border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100'
-              : 'border border-dashed border-[#667eea] text-[#667eea] bg-[#667eea]/5 hover:bg-[#667eea]/15'
+              : 'border border-dashed border-[#1d6fe8] text-[#1d6fe8] bg-[#1d6fe8]/5 hover:bg-[#1d6fe8]/15'
           }`}
           title={hasVideo ? 'Upload a new video to replace this one' : 'Upload your own demo video for this exercise'}
         >

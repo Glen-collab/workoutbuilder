@@ -65,7 +65,7 @@ export default function WeekDaySelector({
           )}
           {remainingWeeks > 0 && (
             <button
-              className="w-full px-3 py-2.5 text-[13px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer"
+              className="w-full px-3 py-2.5 text-[13px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer"
               onClick={() => { setCopyMenuOpen(!copyMenuOpen); setCopyDayMenuOpen(false); setInsertMenuOpen(false); setAddWeeksMenuOpen(false); }}
             >
               Copy Week ▾
@@ -109,21 +109,21 @@ export default function WeekDaySelector({
         {copyMenuOpen && remainingWeeks > 0 && (
           <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-[10px] shadow-lg overflow-hidden z-[200] border border-gray-100">
             {remainingWeeks >= 1 && (
-              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-purple-50" onClick={() => handleCopy(1)}>
+              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy(1)}>
                 Copy This Day to Next Week
               </button>
             )}
             {remainingWeeks >= 2 && (
-              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-purple-50" onClick={() => handleCopy(2)}>
+              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy(2)}>
                 Copy to Next 2 Weeks
               </button>
             )}
             {remainingWeeks >= 3 && (
-              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-purple-50" onClick={() => handleCopy(3)}>
+              <button className="block w-full px-4 py-2.5 text-sm text-gray-700 bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy(3)}>
                 Copy This Day to Next 3 Weeks
               </button>
             )}
-            <button className="block w-full px-4 py-2.5 text-sm font-semibold text-[#667eea] bg-none border-none text-left cursor-pointer hover:bg-purple-50" onClick={() => handleCopy('all')}>
+            <button className="block w-full px-4 py-2.5 text-sm font-semibold text-[#1d6fe8] bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy('all')}>
               Copy This Day to All Weeks
             </button>
           </div>
@@ -174,14 +174,14 @@ export default function WeekDaySelector({
             <div
               key={day}
               className={`flex items-stretch rounded-lg overflow-hidden border-[1.5px] transition-all duration-150 ${
-                selected ? 'border-[#667eea]' : 'border-gray-300'
+                selected ? 'border-[#1d6fe8]' : 'border-gray-300'
               } ${hidden ? 'opacity-60' : ''}`}
             >
               <button
                 className={`pl-3 pr-2 py-2 text-[13px] font-semibold cursor-pointer transition-all duration-150 ${
                   selected
-                    ? 'bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white'
-                    : 'bg-white text-gray-600 hover:text-purple-500'
+                    ? 'bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white'
+                    : 'bg-white text-gray-600 hover:text-blue-500'
                 } ${hidden ? 'line-through' : ''}`}
                 onClick={() => onSwitchDay(day)}
                 title={`Edit Day ${day}`}
@@ -192,7 +192,7 @@ export default function WeekDaySelector({
                 <button
                   className={`px-2 py-2 text-[13px] cursor-pointer border-l ${
                     selected ? 'border-white/30' : 'border-gray-200'
-                  } ${selected ? 'bg-gradient-to-br from-[#667eea] to-[#764ba2]' : 'bg-white'} hover:opacity-80`}
+                  } ${selected ? 'bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91]' : 'bg-white'} hover:opacity-80`}
                   onClick={() => onToggleDayHidden(day)}
                   title={hidden ? `Show Day ${day} to client + TV` : `Hide Day ${day} from client + TV`}
                 >

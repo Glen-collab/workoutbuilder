@@ -239,15 +239,15 @@ export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4" onClick={onClose}>
-      <div className="bg-purple-50 rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="bg-gradient-to-br from-[#667eea] to-[#764ba2] px-5 py-4 flex items-center justify-between">
+      <div className="bg-blue-50 rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] px-5 py-4 flex items-center justify-between">
           <h3 className="text-white text-lg font-bold m-0">Exercises &amp; Videos</h3>
           <button className="bg-white/20 border-none text-white text-lg w-[34px] h-[34px] rounded-full cursor-pointer flex items-center justify-center hover:bg-white/30 transition" onClick={onClose}>✕</button>
         </div>
 
         <div className="px-4 py-3 bg-white border-b border-gray-200">
           <input
-            className="w-full px-3.5 py-2.5 border-2 border-gray-200 rounded-lg text-sm outline-none focus:border-[#667eea] transition-colors"
+            className="w-full px-3.5 py-2.5 border-2 border-gray-200 rounded-lg text-sm outline-none focus:border-[#1d6fe8] transition-colors"
             type="text" placeholder="Search any exercise to add a video…"
             value={search} onChange={(e) => setSearch(e.target.value)}
           />
@@ -271,7 +271,7 @@ export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail }) {
             <select
               value={placeCat}
               onChange={(e) => { setPlaceCat(e.target.value); setPlaceSub(''); }}
-              className="flex-1 px-2 py-2 border-2 border-gray-200 rounded-lg text-[12.5px] outline-none bg-white text-gray-700 focus:border-[#667eea]"
+              className="flex-1 px-2 py-2 border-2 border-gray-200 rounded-lg text-[12.5px] outline-none bg-white text-gray-700 focus:border-[#1d6fe8]"
             >
               <option value="">File under… (optional)</option>
               {placements.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
@@ -280,7 +280,7 @@ export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail }) {
               value={placeSub}
               onChange={(e) => setPlaceSub(e.target.value)}
               disabled={!subsForCat.length}
-              className="flex-1 px-2 py-2 border-2 border-gray-200 rounded-lg text-[12.5px] outline-none bg-white text-gray-700 focus:border-[#667eea] disabled:opacity-40"
+              className="flex-1 px-2 py-2 border-2 border-gray-200 rounded-lg text-[12.5px] outline-none bg-white text-gray-700 focus:border-[#1d6fe8] disabled:opacity-40"
             >
               <option value="">{subsForCat.length ? 'Sub-group…' : '—'}</option>
               {subsForCat.map((sb) => <option key={sb.key} value={sb.key}>{sb.label}</option>)}

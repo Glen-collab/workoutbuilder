@@ -81,7 +81,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
         onSubmit={(e) => { e.preventDefault(); if (!isUpdate) handleSubmit(e); }}
       >
         {isUpdate && (
-          <div className="p-3 rounded-lg bg-[#667eea]/15 border border-[#667eea]/30 text-sm text-[#a0b4f8]">
+          <div className="p-3 rounded-lg bg-[#1d6fe8]/15 border border-[#1d6fe8]/30 text-sm text-[#a0b4f8]">
             <div>
               Updating: <span className="font-bold text-[#c0cfff]">{loadedProgram.name}</span>
             </div>
@@ -94,7 +94,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
                   type="checkbox"
                   checked={regenerateCode}
                   onChange={(e) => setRegenerateCode(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-[#667eea] focus:ring-[#667eea]"
+                  className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-[#1d6fe8] focus:ring-[#1d6fe8]"
                 />
                 Generate new 4-digit access code
               </label>
@@ -105,7 +105,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">Program Title *</label>
           <input
-            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#667eea]"
+            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#1d6fe8]"
             type="text"
             value={programName}
             onChange={(e) => setProgramName(e.target.value)}
@@ -120,7 +120,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">Phase / Month</label>
           <input
-            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#667eea]"
+            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#1d6fe8]"
             type="text"
             value={programNickname}
             onChange={(e) => setProgramNickname(e.target.value)}
@@ -137,7 +137,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">Trainer Email</label>
           <input
-            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#667eea]"
+            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#1d6fe8]"
             type="email"
             value={trainerEmail}
             onChange={(e) => setTrainerEmail(e.target.value)}
@@ -148,7 +148,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-gray-400 uppercase tracking-wide">Optional CC Email</label>
           <input
-            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#667eea]"
+            className="px-3.5 py-3 text-[15px] rounded-lg border border-white/[0.12] bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#1d6fe8]"
             type="email"
             value={optionalTrainerEmail}
             onChange={(e) => setOptionalTrainerEmail(e.target.value)}
@@ -162,7 +162,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
             {isUpdate ? 'Access Code (only for Save as New)' : 'Access Code'}
           </label>
           <input
-            className={`px-3.5 py-3 text-[15px] rounded-lg border bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#667eea] ${codeValid ? 'border-white/[0.12]' : 'border-red-500/60'}`}
+            className={`px-3.5 py-3 text-[15px] rounded-lg border bg-white/[0.06] text-gray-200 outline-none transition-colors focus:border-[#1d6fe8] ${codeValid ? 'border-white/[0.12]' : 'border-red-500/60'}`}
             type="text"
             inputMode="numeric"
             maxLength={4}
@@ -182,7 +182,7 @@ export default function SaveProgramModal({ isOpen, onClose, onSave, loadedProgra
             <button
               type="button"
               onClick={(e) => handleSubmit(e)}
-              className={`flex-1 py-3.5 px-6 text-[15px] font-bold ${isUpdate ? 'bg-gradient-to-br from-[#b45309] to-[#92400e]' : 'bg-gradient-to-br from-[#667eea] to-[#764ba2]'} text-white border-none rounded-[10px] transition-opacity ${loading || !programName.trim() || !codeValid ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-90'}`}
+              className={`flex-1 py-3.5 px-6 text-[15px] font-bold ${isUpdate ? 'bg-gradient-to-br from-[#b45309] to-[#92400e]' : 'bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91]'} text-white border-none rounded-[10px] transition-opacity ${loading || !programName.trim() || !codeValid ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:opacity-90'}`}
               disabled={loading || !programName.trim() || !codeValid}
             >
               {loading ? 'Saving...' : isUpdate ? 'Overwrite this phase' : 'Save Program'}

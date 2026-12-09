@@ -153,7 +153,7 @@ function FieldWithUnit({ label, value, unit, onChangeValue, onChangeUnit, placeh
           className="px-2 py-[7px] rounded-md border border-gray-300 text-[13px] outline-none"
           style={{
             width: valueWidth,
-            borderColor: hasValue ? '#667eea' : undefined,
+            borderColor: hasValue ? '#1d6fe8' : undefined,
             background: hasValue ? '#f0f4ff' : undefined,
           }}
         />
@@ -163,8 +163,8 @@ function FieldWithUnit({ label, value, unit, onChangeValue, onChangeUnit, placeh
           className="px-1 py-[7px] rounded-md border text-[11px] outline-none cursor-pointer font-semibold"
           style={{
             width: unitWidth,
-            borderColor: hasValue ? '#667eea' : '#d1d5db',
-            background: hasValue ? '#667eea' : '#f3f4f6',
+            borderColor: hasValue ? '#1d6fe8' : '#d1d5db',
+            background: hasValue ? '#1d6fe8' : '#f3f4f6',
             color: hasValue ? '#fff' : '#9ca3af',
           }}
         >
@@ -364,7 +364,7 @@ function NotesWithCues({ value, onChange, onOpenCues }) {
         />
         <button
           onClick={onOpenCues}
-          className="px-2.5 py-[7px] rounded-md border border-[#667eea] bg-[#667eea]/10 text-[#667eea] text-[12px] font-semibold cursor-pointer whitespace-nowrap hover:bg-[#667eea]/20 transition-colors"
+          className="px-2.5 py-[7px] rounded-md border border-[#1d6fe8] bg-[#1d6fe8]/10 text-[#1d6fe8] text-[12px] font-semibold cursor-pointer whitespace-nowrap hover:bg-[#1d6fe8]/20 transition-colors"
           title="Open coaching cues picker"
         >
           Cues
@@ -613,7 +613,7 @@ export default function ExerciseRow({
 
               {/* Tonnage */}
               {tonnage > 0 && (
-                <div className="mt-2 text-[13px] font-semibold text-[#764ba2]">
+                <div className="mt-2 text-[13px] font-semibold text-[#0b3d91]">
                   Tonnage: {tonnage.toLocaleString()} lbs
                 </div>
               )}
@@ -664,7 +664,7 @@ export default function ExerciseRow({
                       }],
                     });
                   }}
-                  className="bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer self-end mb-[1px]"
+                  className="bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer self-end mb-[1px]"
                 >
                   Enable %
                 </button>

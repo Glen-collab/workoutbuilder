@@ -33,7 +33,7 @@ function ButtonRow({ items, selected, onChange, label, format }) {
               onClick={() => onChange(item)}
               className={`min-w-[44px] px-2.5 py-2 text-[14px] font-bold rounded-lg cursor-pointer transition-all duration-150 ${
                 isSelected
-                  ? 'bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white shadow-md'
+                  ? 'bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white shadow-md'
                   : 'bg-[#f0eeff] text-gray-600 hover:bg-[#e0ddf8]'
               }`}
             >
@@ -73,14 +73,14 @@ export default function PercentagePicker({ isOpen, currentPercentage, onSelect, 
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[10000] p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl w-full max-w-[420px] overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="bg-gradient-to-br from-[#667eea] to-[#764ba2] px-4.5 py-3.5 flex items-center justify-between">
+        <div className="bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] px-4.5 py-3.5 flex items-center justify-between">
           <span className="text-white text-base font-bold">Set Percentage</span>
           <button className="bg-white/20 border-none text-white text-base w-[30px] h-[30px] rounded-full cursor-pointer flex items-center justify-center" onClick={onClose}>✕</button>
         </div>
 
         {/* Preview */}
         <div className="text-center pt-4 pb-3">
-          <span className="text-[46px] font-extrabold bg-gradient-to-br from-[#667eea] to-[#764ba2] bg-clip-text text-transparent">{previewValue}%</span>
+          <span className="text-[46px] font-extrabold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] bg-clip-text text-transparent">{previewValue}%</span>
         </div>
 
         {/* Tap Rows */}
@@ -93,7 +93,7 @@ export default function PercentagePicker({ isOpen, currentPercentage, onSelect, 
         {/* Footer */}
         <div className="flex gap-2.5 p-4 border-t border-gray-200">
           <button className="flex-1 py-3 text-[15px] font-semibold bg-gray-100 text-gray-500 border-none rounded-[10px] cursor-pointer" onClick={onClose}>Cancel</button>
-          <button className="flex-[2] py-3 text-[15px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-[10px] cursor-pointer" onClick={handleConfirm}>
+          <button className="flex-[2] py-3 text-[15px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-[10px] cursor-pointer" onClick={handleConfirm}>
             Set {previewValue}%
           </button>
         </div>

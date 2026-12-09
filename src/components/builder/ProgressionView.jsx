@@ -225,14 +225,14 @@ export default function ProgressionView({ allWorkouts, totalWeeks, daysPerWeek, 
           z-index: 4;
         }
         .progression-view .day-header {
-          background: linear-gradient(135deg, #667eea, #764ba2);
+          background: linear-gradient(135deg, #1d6fe8, #0b3d91);
           color: white;
           font-size: 13px;
           font-weight: 700;
           padding: 6px 8px;
         }
         .progression-view .block-label {
-          background: #eef2ff;
+          background: #eaf1fd;
           font-size: 10px;
           font-weight: 600;
           color: #4338ca;
@@ -292,7 +292,7 @@ export default function ProgressionView({ allWorkouts, totalWeeks, daysPerWeek, 
       <div className="no-print" style={{ flexShrink: 0, padding: '12px 16px', borderBottom: '1px solid #e5e7eb', background: 'white' }}>
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-[20px] font-bold bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-0">
+            <h2 className="text-[20px] font-bold bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] bg-clip-text text-transparent mb-0">
               Program Progressions
             </h2>
             <p className="text-[12px] text-gray-400 m-0">
@@ -308,7 +308,7 @@ export default function ProgressionView({ allWorkouts, totalWeeks, daysPerWeek, 
             </button>
             <button
               onClick={onBack}
-              className="px-3 py-1.5 text-[12px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity duration-200"
+              className="px-3 py-1.5 text-[12px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity duration-200"
             >
               Back to Builder
             </button>

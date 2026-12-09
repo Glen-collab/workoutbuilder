@@ -69,7 +69,7 @@ export default function DailySummary({ blocks, mainMaxes, currentDay, currentWee
         {/* Toggle weekly graphs */}
         <button
           onClick={() => setShowGraphs(!showGraphs)}
-          className="mt-3 text-[12px] font-semibold text-[#667eea] bg-transparent border border-[#667eea]/30 rounded-lg px-3 py-1.5 cursor-pointer hover:bg-[#667eea]/10 transition-colors"
+          className="mt-3 text-[12px] font-semibold text-[#1d6fe8] bg-transparent border border-[#1d6fe8]/30 rounded-lg px-3 py-1.5 cursor-pointer hover:bg-[#1d6fe8]/10 transition-colors"
         >
           {showGraphs ? 'Hide Weekly Graphs' : 'Show Weekly Graphs'}
         </button>

@@ -94,7 +94,7 @@ export default function BuilderScreen({
       <div className="mb-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start">
           <div>
-            <h2 className="text-[22px] font-bold bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-1">
+            <h2 className="text-[22px] font-bold bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] bg-clip-text text-transparent mb-1">
               {loadedProgram?.name || 'Workout Builder'}
               {loadedProgram?.nickname && (
                 <span className="text-gray-400 font-semibold"> &middot; {loadedProgram.nickname}</span>
@@ -103,7 +103,7 @@ export default function BuilderScreen({
             <p className="text-[13px] text-gray-400 m-0">
               {loadedProgram?.accessCode && (
                 <>
-                  <span className="font-bold text-[#a78bfa]">Code {loadedProgram.accessCode}</span>
+                  <span className="font-bold text-[#93c5fd]">Code {loadedProgram.accessCode}</span>
                   {' '}&middot;{' '}
                 </>
               )}
@@ -146,7 +146,7 @@ export default function BuilderScreen({
             {onGoToDashboard && (
               <button
                 onClick={onGoToDashboard}
-                className="w-full px-3 py-2 text-[13px] font-semibold text-center bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer whitespace-nowrap hover:opacity-90 transition-opacity duration-200"
+                className="w-full px-3 py-2 text-[13px] font-semibold text-center bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer whitespace-nowrap hover:opacity-90 transition-opacity duration-200"
               >
                 Trainer Dashboard
               </button>
@@ -227,7 +227,7 @@ export default function BuilderScreen({
           <>
             {/* Save override — stays in builder so you can keep editing */}
             <button
-              className="flex-1 min-w-[140px] w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity duration-200"
+              className="flex-1 min-w-[140px] w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity duration-200"
               onClick={onSave}
             >
               Save Override (W{currentWeek} D{currentDay})
@@ -242,7 +242,7 @@ export default function BuilderScreen({
             )}
             {/* Opens dashboard in new tab so builder stays alive */}
             <button
-              className="w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-transparent text-[#667eea] border-2 border-[#667eea] rounded-xl cursor-pointer hover:bg-[#667eea]/10 transition-colors duration-200"
+              className="w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-transparent text-[#1d6fe8] border-2 border-[#1d6fe8] rounded-xl cursor-pointer hover:bg-[#1d6fe8]/10 transition-colors duration-200"
               onClick={onGoToDashboard}
             >
               Open Dashboard
@@ -260,7 +260,7 @@ export default function BuilderScreen({
         ) : (
           <>
             <button
-              className="flex-1 min-w-[140px] w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity duration-200"
+              className="flex-1 min-w-[140px] w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity duration-200"
               onClick={onSave}
             >
               Save Program
@@ -275,7 +275,7 @@ export default function BuilderScreen({
             )}
             {onManage && (
               <button
-                className="w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-transparent text-[#667eea] border-2 border-[#667eea] rounded-xl cursor-pointer hover:bg-[#667eea]/10 transition-colors duration-200"
+                className="w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-transparent text-[#1d6fe8] border-2 border-[#1d6fe8] rounded-xl cursor-pointer hover:bg-[#1d6fe8]/10 transition-colors duration-200"
                 onClick={onManage}
               >
                 Manage Programs

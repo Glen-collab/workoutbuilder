@@ -68,7 +68,7 @@ export default function SubcategoryTabs({ muscleGroup, exerciseCategories, onSel
     <div className="p-4">
       <div className="flex items-center gap-3 mb-4">
         <button
-          className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition"
+          className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition"
           onClick={onBack}
         >
           ←
@@ -84,7 +84,7 @@ export default function SubcategoryTabs({ muscleGroup, exerciseCategories, onSel
           return (
             <button
               key={key}
-              className="w-full py-3 px-3 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-600 shadow-sm transition-all duration-150 capitalize text-center flex items-center justify-center hover:border-[#667eea] hover:text-[#667eea] hover:shadow-md"
+              className="w-full py-3 px-3 bg-white border-2 border-gray-200 rounded-[10px] cursor-pointer text-sm font-semibold text-gray-600 shadow-sm transition-all duration-150 capitalize text-center flex items-center justify-center hover:border-[#1d6fe8] hover:text-[#1d6fe8] hover:shadow-md"
               onClick={() => onSelectSubcategory(key)}
             >
               {label}

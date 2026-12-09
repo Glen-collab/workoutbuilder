@@ -22,7 +22,7 @@ export default function ExerciseList({ exercises, onSelect, onBack, title }) {
       <div className="p-4">
         <div className="flex items-center gap-3 mb-4">
           {onBack && (
-            <button className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={onBack}>←</button>
+            <button className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition" onClick={onBack}>←</button>
           )}
           <h3 className="text-lg font-bold text-gray-700 m-0">{title || 'Exercises'}</h3>
         </div>
@@ -36,7 +36,7 @@ export default function ExerciseList({ exercises, onSelect, onBack, title }) {
       <div className="flex items-center gap-3 mb-4">
         {onBack && (
           <button
-            className="bg-transparent border-none text-xl cursor-pointer text-[#667eea] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition"
+            className="bg-transparent border-none text-xl cursor-pointer text-[#1d6fe8] px-2 py-1 rounded-md flex items-center hover:bg-gray-100 transition"
             onClick={onBack}
           >
             ←
@@ -48,7 +48,7 @@ export default function ExerciseList({ exercises, onSelect, onBack, title }) {
         {sortedExercises.map((exercise, idx) => (
           <div key={exercise.name + idx}>
             <div
-              className="flex items-center justify-between py-3.5 px-4 bg-white rounded-[10px] shadow-sm cursor-pointer text-left w-full transition-all duration-150 hover:bg-purple-50 hover:shadow-md"
+              className="flex items-center justify-between py-3.5 px-4 bg-white rounded-[10px] shadow-sm cursor-pointer text-left w-full transition-all duration-150 hover:bg-blue-50 hover:shadow-md"
               style={{ border: 'none' }}
             >
               <div className="flex-1" onClick={() => onSelect(exercise)}>

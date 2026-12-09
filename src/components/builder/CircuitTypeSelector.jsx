@@ -33,7 +33,7 @@ export default function CircuitTypeSelector({ isOpen, onClose, onSelect }) {
           {CIRCUIT_TYPES.map((ct) => (
             <div
               key={ct.key}
-              className="flex flex-col py-3.5 px-4 rounded-xl border border-gray-200 bg-gray-50 cursor-pointer transition-all hover:border-[#667eea] hover:bg-indigo-50"
+              className="flex flex-col py-3.5 px-4 rounded-xl border border-gray-200 bg-gray-50 cursor-pointer transition-all hover:border-[#1d6fe8] hover:bg-blue-50"
               onClick={() => onSelect(ct.key)}
             >
               <span className="text-[15px] font-bold text-gray-800 mb-0.5">{ct.label}</span>

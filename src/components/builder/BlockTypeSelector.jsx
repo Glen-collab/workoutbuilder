@@ -41,7 +41,7 @@ export default function BlockTypeSelector({ isOpen, onClose, onSelect, insertPos
           {BLOCK_TYPES.map((bt) => (
             <div
               key={bt.key}
-              className="flex flex-col items-center justify-center p-4 sm:p-4 rounded-xl border border-gray-200 bg-gray-50 cursor-pointer text-center transition-all hover:border-[#667eea] hover:bg-indigo-50"
+              className="flex flex-col items-center justify-center p-4 sm:p-4 rounded-xl border border-gray-200 bg-gray-50 cursor-pointer text-center transition-all hover:border-[#1d6fe8] hover:bg-blue-50"
               onClick={() => handleSelect(bt.key)}
             >
               <span className="text-[28px] mb-1.5">{bt.icon}</span>
@@ -51,7 +51,7 @@ export default function BlockTypeSelector({ isOpen, onClose, onSelect, insertPos
         </div>
 
         <button
-          className="w-full py-3.5 text-[15px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-xl cursor-pointer mt-1 hover:opacity-90 transition-opacity"
+          className="w-full py-3.5 text-[15px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl cursor-pointer mt-1 hover:opacity-90 transition-opacity"
           onClick={() => handleSelect('premade')}
         >
           {'\ud83d\udce6'} Pre-Made Workouts

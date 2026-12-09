@@ -553,7 +553,7 @@ function BuilderApp({ builderUser, onLogout }) {
 
       {overrideLoading && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', gap: '12px' }}>
-          <div style={{ width: 40, height: 40, border: '4px solid #e5e7eb', borderTopColor: '#667eea', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+          <div style={{ width: 40, height: 40, border: '4px solid #e5e7eb', borderTopColor: '#1d6fe8', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           <p style={{ color: '#666', fontSize: 14 }}>Loading client program...</p>
         </div>
       )}
@@ -624,7 +624,7 @@ function BuilderApp({ builderUser, onLogout }) {
             <p className="text-[12px] text-gray-400 mt-2">Share this code with your client so they can access their program.</p>
             <button
               onClick={() => { setSavedAccessCode(null); setSavedProgramLabel(null); }}
-              className="mt-3 px-5 py-2 text-[13px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer"
+              className="mt-3 px-5 py-2 text-[13px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer"
             >
               Got it
             </button>

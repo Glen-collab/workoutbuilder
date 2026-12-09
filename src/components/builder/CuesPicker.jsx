@@ -183,7 +183,7 @@ export default function CuesPicker({ isOpen, onClose, onAppendText }) {
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
 
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-5 py-3.5">
+        <div className="bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white px-5 py-3.5">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold">Coaching Cues</h2>
@@ -204,7 +204,7 @@ export default function CuesPicker({ isOpen, onClose, onAppendText }) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-all ${
                   selectedCategory === cat
-                    ? 'bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white'
+                    ? 'bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -225,7 +225,7 @@ export default function CuesPicker({ isOpen, onClose, onAppendText }) {
                   className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border cursor-pointer transition-all ${
                     wasAppended
                       ? 'border-green-400 bg-green-50'
-                      : 'border-gray-200 hover:border-[#667eea] hover:bg-indigo-50'
+                      : 'border-gray-200 hover:border-[#1d6fe8] hover:bg-blue-50'
                   }`}
                 >
                   <span className="text-sm text-gray-800">{cue}</span>
@@ -246,7 +246,7 @@ export default function CuesPicker({ isOpen, onClose, onAppendText }) {
         <div className="border-t border-gray-200 px-5 py-3 flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2 text-[14px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity"
+            className="px-6 py-2 text-[14px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl cursor-pointer hover:opacity-90 transition-opacity"
           >
             Done
           </button>

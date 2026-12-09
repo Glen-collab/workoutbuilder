@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { calculateTonnageByCategory, calculateCardioTotals, calculateWeight } from '../../utils/percentageCalc';
 
 const GRAPH_METRICS = [
-  { key: 'tonnage', label: 'Tonnage', color: '#667eea', suffix: ' lbs' },
+  { key: 'tonnage', label: 'Tonnage', color: '#1d6fe8', suffix: ' lbs' },
   { key: 'bench', label: 'Bench', color: '#3b82f6', suffix: ' lbs' },
   { key: 'squat', label: 'Squat', color: '#22c55e', suffix: ' lbs' },
   { key: 'deadlift', label: 'Deadlift', color: '#a855f7', suffix: ' lbs' },
@@ -254,8 +254,8 @@ export default function ProgramPreviewGraph({ allWorkouts, mainMaxes, totalWeeks
             </div>
           )}
           {hasMetric.deadlift && (
-            <div className="bg-purple-500/20 rounded-lg px-3 py-2 text-center min-w-[70px]">
-              <div className="text-[10px] font-semibold text-purple-300 uppercase">Deadlift</div>
+            <div className="bg-blue-500/20 rounded-lg px-3 py-2 text-center min-w-[70px]">
+              <div className="text-[10px] font-semibold text-blue-300 uppercase">Deadlift</div>
               <div className="text-sm font-extrabold text-white">{totals.deadlift.toLocaleString()}</div>
             </div>
           )}

@@ -19,7 +19,7 @@ export default function MuscleGroupGrid({ onSelect }) {
       {muscleGroups.map((mg) => (
         <button
           key={mg.key}
-          className="flex flex-col items-center justify-center py-5 px-3 bg-white border-none rounded-xl shadow-sm cursor-pointer transition-all duration-150 min-h-[90px] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#667eea]/30"
+          className="flex flex-col items-center justify-center py-5 px-3 bg-white border-none rounded-xl shadow-sm cursor-pointer transition-all duration-150 min-h-[90px] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#1d6fe8]/30"
           onClick={() => onSelect(mg.key)}
         >
           <span className="text-[28px] mb-2">{mg.emoji}</span>

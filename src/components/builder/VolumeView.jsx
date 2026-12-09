@@ -89,7 +89,7 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
       <div style={{ flexShrink: 0, padding: '12px 16px', borderBottom: '1px solid #e5e7eb', background: 'white' }}>
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-[20px] font-bold bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-0">
+            <h2 className="text-[20px] font-bold bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] bg-clip-text text-transparent mb-0">
               Program Volume
             </h2>
             <p className="text-[12px] text-gray-400 m-0">
@@ -105,7 +105,7 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
             </button>
             <button
               onClick={onBack}
-              className="px-3 py-1.5 text-[12px] font-semibold bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity duration-200"
+              className="px-3 py-1.5 text-[12px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer hover:opacity-90 transition-opacity duration-200"
             >
               Back to Builder
             </button>
@@ -175,7 +175,7 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
                     return (
                       <tr key={r.week} className="border-b border-gray-100">
                         <td className="px-3 py-2 font-semibold text-gray-800">Wk {r.week}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-purple-700">{r.compound.toLocaleString()}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-blue-700">{r.compound.toLocaleString()}</td>
                         <td className="px-3 py-2 text-right tabular-nums text-gray-600">{r.auxiliary.toLocaleString()}</td>
                         <td className="px-3 py-2 text-right tabular-nums font-semibold text-gray-900">{r.total.toLocaleString()}</td>
                         <td className={`px-3 py-2 text-right tabular-nums font-semibold ${tone}`}>

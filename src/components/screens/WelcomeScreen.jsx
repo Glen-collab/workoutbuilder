@@ -20,7 +20,7 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
             {onLogout && <button onClick={onLogout} className="text-sm text-gray-400 hover:text-gray-600 cursor-pointer bg-transparent border-none">Logout</button>}
           </div>
         )}
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-3">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] bg-clip-text text-transparent mb-3">
           Workout Program Builder
         </h1>
         <p className="text-base text-gray-500 leading-relaxed mb-9">
@@ -29,13 +29,13 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
         </p>
         <div className="flex flex-col gap-3.5">
           <button
-            className="w-full bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white border-none rounded-xl py-3.5 px-7 text-base font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-90"
+            className="w-full bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl py-3.5 px-7 text-base font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-90"
             onClick={onNewProgram}
           >
             Build New Program
           </button>
           <button
-            className="w-full bg-transparent text-[#667eea] border-2 border-[#667eea] rounded-xl py-3 px-7 text-base font-semibold cursor-pointer transition-colors duration-200 hover:bg-[#667eea]/10"
+            className="w-full bg-transparent text-[#1d6fe8] border-2 border-[#1d6fe8] rounded-xl py-3 px-7 text-base font-semibold cursor-pointer transition-colors duration-200 hover:bg-[#1d6fe8]/10"
             onClick={onManagePrograms}
           >
             Manage Programs
@@ -68,7 +68,7 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
         </div>
         {!builderUser?.studio && <a
           href="https://app.bestrongagain.com/dashboard"
-          className="inline-block mt-6 text-sm text-gray-400 hover:text-[#667eea] transition-colors duration-200 no-underline"
+          className="inline-block mt-6 text-sm text-gray-400 hover:text-[#1d6fe8] transition-colors duration-200 no-underline"
         >
           ← Coach Platform
         </a>}
