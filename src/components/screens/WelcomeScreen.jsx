@@ -67,7 +67,7 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
           </button>}
         </div>
         {!builderUser?.studio && <a
-          href="https://app.bestrongagain.com"
+          href="https://app.bestrongagain.com/dashboard"
           className="inline-block mt-6 text-sm text-gray-400 hover:text-[#667eea] transition-colors duration-200 no-underline"
         >
           ← Coach Platform

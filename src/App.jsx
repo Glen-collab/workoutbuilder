@@ -86,7 +86,8 @@ function BuilderApp({ builderUser, onLogout }) {
   const handleGoToApp = () => {
     if (isDirty() && !window.confirm('You have unsaved changes in this program. Leave and go back to the app anyway?')) return;
     bypassUnloadRef.current = true; // don't double-prompt via beforeunload
-    window.location.href = 'https://app.bestrongagain.com';
+    // The bare address is the $20 sales page for a signed-in coach (Glen, 2026-12-09).
+    window.location.href = builderUser?.studio ? 'https://app.bestrongagain.com/gyms/build' : 'https://app.bestrongagain.com/dashboard';
   };
 
   // Override mode (launched from trainer dashboard)

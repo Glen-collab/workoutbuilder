@@ -154,7 +154,7 @@ export default function BuilderScreen({
             {/* Same-tab return to the coach platform (app.bestrongagain.com).
                 Routes through onGoToApp so unsaved changes get a confirm first. */}
             <button
-              onClick={onGoToApp || (() => { window.location.href = 'https://app.bestrongagain.com'; })}
+              onClick={onGoToApp || (() => { window.location.href = 'https://app.bestrongagain.com/dashboard'; })}
               className="w-full px-3 py-2 text-[13px] font-semibold text-center bg-gray-200 text-gray-800 border-none rounded-lg cursor-pointer whitespace-nowrap hover:bg-gray-300 transition-colors duration-200 flex items-center justify-center"
               title="Back to app.bestrongagain.com"
             >
