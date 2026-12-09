@@ -1,7 +1,7 @@
 // What the app will show for one exercise, from the app's own rules (Glen, 2026-12-08: "then the
 // trainer can see what it will say in the app"). The rules are bundled from WorkoutTracker by
 // scripts/update-rules.sh, so the builder, the app and the website can't drift apart.
-import { prepare } from '../shared/appRules';
+import { counts, prepare } from '../shared/appRules';
 
 const BOX = { weight: 'weight', reps: 'reps', duration: 'time', sprintTime: 'time', distance: 'distance',
   calories: 'calories', custom_name: 'what they did', sets: 'sets', interval: 'intervals' };
@@ -27,6 +27,28 @@ export function clientSees(exercise, blockType, maxes) {
       : exercise.isUserDefined ? `They write in ${list(names)}.`
       : perSet ? `Each set: ${list(names)}.` : `Boxes: ${list(names)}.`;
     return { target: e.target || '', boxes, notes: (e.notes || '').split('\n').filter(Boolean) };
+  } catch {
+    return null;
+  }
+}
+
+const n = (v) => Math.round(v).toLocaleString('en-US');
+
+/** What it adds to the day's tonnage, done as written, from the app's own counter (Glen, 2026-12-09).
+ * Null when it counts nothing and isn't meant to (a stretch, a carry with no weight). */
+export function countsAs(exercise, blockType, maxes) {
+  if (!exercise?.name) return null;
+  try {
+    const c = JSON.parse(counts(JSON.stringify({ exercise, blockType: blockType || 'straight-set', maxes: maxes || {} })));
+    if (c.bodyPct) return `Counts ${c.bodyPct}% of the client's body weight on each rep.`;
+    if (!c.lbs) return /^(bw|bwt|bw\.|body ?weight|body ?wt\.?)$/i.test(String(exercise.weight || '').trim())
+      ? 'Counts nothing toward tonnage. Give it a % of body weight to count it.' : null;
+    const each = c.weight * c.reps * c.factor;
+    if (c.weight && each * c.sets === c.lbs) {
+      const formula = `${n(c.weight)} × ${c.reps}${c.factor > 1 ? ` × ${c.factor}` : ''}`;
+      return c.sets > 1 ? `Counts as ${formula} = ${n(each)} lbs a set, ${n(c.lbs)} lbs in all.` : `Counts as ${formula} = ${n(c.lbs)} lbs.`;
+    }
+    return `Counts as ${n(c.lbs)} lbs${exercise.isPercentageBased ? " at the program's maxes" : ''}.`;
   } catch {
     return null;
   }
