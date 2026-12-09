@@ -11,7 +11,7 @@ function list(words) {
   return `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
 }
 
-/** { target, boxes } in plain words, or null if the rules can't read it (never a guess). */
+/** { target, boxes, notes } in plain words, or null if the rules can't read it (never a guess). */
 export function clientSees(exercise, blockType, maxes) {
   if (!exercise?.name) return null;
   try {
@@ -26,7 +26,7 @@ export function clientSees(exercise, blockType, maxes) {
     const boxes = !names.length ? 'They check it off when it\'s done.'
       : exercise.isUserDefined ? `They write in ${list(names)}.`
       : perSet ? `Each set: ${list(names)}.` : `Boxes: ${list(names)}.`;
-    return { target: e.target || '', boxes };
+    return { target: e.target || '', boxes, notes: (e.notes || '').split('\n').filter(Boolean) };
   } catch {
     return null;
   }
