@@ -714,6 +714,8 @@ function BuilderApp({ builderUser, onLogout }) {
         isOpen={showVideoLibrary}
         onClose={() => setShowVideoLibrary(false)}
         coachEmail={builderUser?.email || ''}
+        homeLabel={trainer ? '← My home' : '← My dashboard'}
+        onHome={handleGoToApp}
       />
     </>
   );

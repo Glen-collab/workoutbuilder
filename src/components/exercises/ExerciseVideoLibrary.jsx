@@ -25,7 +25,7 @@ function namesFromCategories(cats, out) {
   });
 }
 
-export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail }) {
+export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail, homeLabel, onHome }) {
   const { list, getVideo, reload } = useCoachVideos();
   const { listCustomExercises, saveCustomExercise } = useProgramAPI();
   const [search, setSearch] = useState('');
@@ -242,6 +242,10 @@ export default function ExerciseVideoLibrary({ isOpen, onClose, coachEmail }) {
       <div className="bg-blue-50 rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] px-5 py-4 flex items-center justify-between">
           <h3 className="text-white text-lg font-bold m-0">Exercises &amp; Videos</h3>
+          {/* The way home from in here too (Glen, 2026-12-10): a trainer's home or the owner's dashboard. */}
+          {onHome && (
+            <button className="ml-auto mr-2 bg-white text-[#1d6fe8] border-none text-sm font-bold px-3 h-[34px] rounded-lg cursor-pointer whitespace-nowrap" onClick={onHome}>{homeLabel}</button>
+          )}
           <button className="bg-white/20 border-none text-white text-lg w-[34px] h-[34px] rounded-full cursor-pointer flex items-center justify-center hover:bg-white/30 transition" onClick={onClose}>✕</button>
         </div>
 
