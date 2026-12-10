@@ -84,9 +84,10 @@ function BuilderApp({ builderUser, onLogout }) {
     return () => window.removeEventListener('beforeunload', handler);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A studio's trainer goes back to /gyms/build; the owner and every other coach to their dashboard.
-  const dashboardUrl = builderUser?.studio && !builderUser?.studio_owner
-    ? 'https://app.bestrongagain.com/gyms/build' : 'https://app.bestrongagain.com/dashboard';
+  // Everyone goes back to their dashboard. A studio's trainer has a home there now ("Trainer at
+  // <studio>", 2026-12-09), so they get "← My home" (Glen, 2026-12-10: "how do I go back?").
+  const trainer = builderUser?.studio && !builderUser?.studio_owner;
+  const dashboardUrl = 'https://app.bestrongagain.com/dashboard';
   const handleGoToApp = () => {
     if (isDirty() && !window.confirm('You have unsaved changes in this program. Leave and go back to the app anyway?')) return;
     bypassUnloadRef.current = true; // don't double-prompt via beforeunload
@@ -551,8 +552,7 @@ function BuilderApp({ builderUser, onLogout }) {
 
   return (
     <>
-      {/* A studio's trainer has no dashboard: the lion only, no way "back" to a sign-in page. */}
-      <BsaStrip href={builderUser?.studio && !builderUser?.studio_owner ? null : dashboardUrl}
+      <BsaStrip href={dashboardUrl} label={trainer ? '← My home' : '← My dashboard'}
         onBack={(e) => { e.preventDefault(); handleGoToApp(); }} />
       {screen === 'welcome' && (
         <WelcomeScreen onNewProgram={handleBuildNew} onManagePrograms={() => setShowManageModal(true)} onManageTravelWorkouts={() => setShowManageTravelModal(true)} onManageVideos={builderUser ? () => setShowVideoLibrary(true) : null} builderUser={builderUser} onLogout={onLogout} />
