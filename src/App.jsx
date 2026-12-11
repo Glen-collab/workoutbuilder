@@ -161,10 +161,13 @@ function BuilderApp({ builderUser, onLogout }) {
   // ── Welcome Screen ──
   // Coaches enter via their dashboard — skip profile setup, jump straight
   // to builder with sensible defaults. Days/weeks are editable inside the builder.
-  const handleBuildNew = () => {
+  // The coach picks the size first (Glen, 2026-12-11): a single workout used to start as
+  // 4 weeks x 4 days, then took hiding 3 days and copying weeks, and the app showed
+  // "Week 1 of 4" with empty days. Still editable inside the builder.
+  const handleBuildNew = ({ weeks = 4, days = 4 } = {}) => {
     workoutState.clearAll();
-    workoutState.setDaysPerWeek(4);
-    workoutState.setTotalWeeks(4);
+    workoutState.setDaysPerWeek(days);
+    workoutState.setTotalWeeks(weeks);
     setScreen('builder');
   };
 

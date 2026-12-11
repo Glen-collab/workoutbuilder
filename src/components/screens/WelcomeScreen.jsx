@@ -1,4 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+// Sizes a coach starts from; anything else is set inside the builder.
+const SIZES = [
+  { label: 'One workout', detail: '1 day', weeks: 1, days: 1 },
+  { label: '1 week', detail: '3 days', weeks: 1, days: 3 },
+  { label: '4 weeks', detail: '3 days a week', weeks: 4, days: 3 },
+  { label: '4 weeks', detail: '4 days a week', weeks: 4, days: 4 },
+  { label: '12 weeks', detail: '3 days a week', weeks: 12, days: 3 },
+];
 
 export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManageTravelWorkouts, onManageVideos, builderUser, onLogout }) {
   // Wake up the backend while the user browses (cold-start mitigation).
@@ -8,6 +17,7 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
   useEffect(() => {
     fetch('https://app.bestrongagain.com/api/health').catch(() => {});
   }, []);
+  const [sizing, setSizing] = useState(false);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] px-5 py-10">
@@ -28,12 +38,31 @@ export default function WelcomeScreen({ onNewProgram, onManagePrograms, onManage
           Build once, train for weeks.
         </p>
         <div className="flex flex-col gap-3.5">
-          <button
-            className="w-full bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl py-3.5 px-7 text-base font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-90"
-            onClick={onNewProgram}
-          >
-            Build New Program
-          </button>
+          {!sizing ? (
+            <button
+              className="w-full bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-xl py-3.5 px-7 text-base font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-90"
+              onClick={() => setSizing(true)}
+            >
+              Build New Program
+            </button>
+          ) : (
+            <div className="rounded-xl border-2 border-[#1d6fe8] p-3 text-left">
+              <div className="text-sm font-semibold text-gray-700 mb-2 px-1">How long is it? You can change it later.</div>
+              <div className="grid grid-cols-2 gap-2">
+                {SIZES.map((s) => (
+                  <button
+                    key={`${s.weeks}-${s.days}`}
+                    className="bg-[#1d6fe8]/10 hover:bg-[#1d6fe8]/20 text-[#0b3d91] border-none rounded-lg py-2.5 px-3 cursor-pointer text-left"
+                    onClick={() => onNewProgram({ weeks: s.weeks, days: s.days })}
+                  >
+                    <span className="block text-[15px] font-bold">{s.label}</span>
+                    <span className="block text-[12px] text-gray-500">{s.detail}</span>
+                  </button>
+                ))}
+              </div>
+              <button className="mt-2 text-sm text-gray-400 bg-transparent border-none cursor-pointer" onClick={() => setSizing(false)}>Cancel</button>
+            </div>
+          )}
           <button
             className="w-full bg-transparent text-[#1d6fe8] border-2 border-[#1d6fe8] rounded-xl py-3 px-7 text-base font-semibold cursor-pointer transition-colors duration-200 hover:bg-[#1d6fe8]/10"
             onClick={onManagePrograms}
