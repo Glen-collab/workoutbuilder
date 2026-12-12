@@ -149,6 +149,18 @@ export default function useProgramAPI() {
     [request]
   );
 
+  // Starter programs (Glen, 2026-12-12): his free app programs, which a trainer copies to learn
+  // from and change. The copy gets a new code and is theirs; the original never changes.
+  const listStarters = useCallback(
+    () => (isLocal() ? Promise.resolve({ success: true, starters: [] }) : request('starter-programs.php', {})),
+    [request]
+  );
+
+  const copyStarter = useCallback(
+    (code) => request('copy-starter.php', { starter: code }, 0),
+    [request]
+  );
+
   // ── Override endpoints (per-client modifications) ──
 
   const loadProgramByCode = useCallback(
@@ -285,6 +297,8 @@ export default function useProgramAPI() {
     updateProgram,
     deleteProgram,
     listPrograms,
+    listStarters,
+    copyStarter,
     loadProgramByCode,
     loadUserOverride,
     saveUserOverride,

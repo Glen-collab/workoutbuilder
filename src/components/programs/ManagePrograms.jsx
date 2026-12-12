@@ -8,7 +8,10 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
   const [sortBy, setSortBy] = useState('recent');
   const [expandedGroups, setExpandedGroups] = useState({});
 
-  const { listPrograms, deleteProgram, loading, error } = apiHook;
+  const { listPrograms, listStarters, copyStarter, deleteProgram, loading, error } = apiHook;
+  const [starters, setStarters] = useState([]);
+  const [copying, setCopying] = useState(null);
+  const [copyError, setCopyError] = useState('');
   const [deletingCode, setDeletingCode] = useState(null);
   // Two-step delete guard: a program must be "armed" (first click) before the
   // confirm dialog even appears, so Delete is never a one-tap hot button.
@@ -53,7 +56,31 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
     if (isOpen && builderUser?.email) {
       handleSearch();
     }
+    if (isOpen && listStarters) {
+      listStarters().then((r) => setStarters(r?.starters || [])).catch(() => setStarters([]));
+    }
   }, [isOpen]);
+
+  // Make my copy: the server copies the starter under a new code that is this trainer's, then
+  // it opens in the builder like any of their programs. Glen's original is never touched.
+  const handleCopy = async (starter) => {
+    setCopyError('');
+    setCopying(starter.code);
+    try {
+      const r = await copyStarter(starter.code);
+      const list = await listPrograms(email.trim());
+      const mine = list?.data?.programs || list?.programs || [];
+      setPrograms(mine);
+      setSearched(true);
+      const copy = mine.find((p) => p.accessCode === r?.accessCode);
+      if (copy) onLoadProgram(copy);
+      else setCopyError('Your copy was made (code ' + (r?.accessCode || '?') + '). Find it in the list above.');
+    } catch (err) {
+      setCopyError("Couldn't make the copy: " + (err.message || 'try again'));
+    } finally {
+      setCopying(null);
+    }
+  };
 
   // After a fresh fetch, auto-expand the most-recently-touched multi-phase
   // group so a just-updated phase is visible without an extra click.
@@ -123,7 +150,7 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Trainer email address"
+          placeholder="Your email (programs you built)"
           onKeyDown={handleKeyDown}
         />
         <button
@@ -160,7 +187,10 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
       {loading && <div className="text-center py-8 text-gray-500 text-sm">Loading programs...</div>}
 
       {!loading && searched && programs.length === 0 && (
-        <div className="text-center text-gray-500 py-8 text-sm">No programs found for this email.</div>
+        <div className="text-center text-gray-500 py-8 text-sm">
+          No programs built under this email yet.
+          <div className="text-xs mt-1.5">This list shows programs a trainer built, not a client's. Start with a copy of a starter below.</div>
+        </div>
       )}
 
       {!loading && grouped.length > 0 && (
@@ -217,6 +247,36 @@ export default function ManagePrograms({ isOpen, onClose, onLoadProgram, apiHook
               </div>
             );
           })}
+        </div>
+      )}
+
+      {starters.length > 0 && (
+        <div className="mt-6">
+          <div className="text-[15px] font-bold text-gray-200">Starter programs (yours to copy)</div>
+          <div className="text-xs text-gray-500 mt-1 mb-3">
+            The free programs in the app. Make your copy to see how it's built and change it however you like.
+            Your copy gets its own code; the original never changes.
+          </div>
+          {copyError && <div className="px-4 py-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 text-[13px] mb-3">{copyError}</div>}
+          <div className="flex flex-col gap-1.5">
+            {starters.map((st) => (
+              <div key={st.code} className="flex items-center justify-between py-3 px-4 rounded-[10px] bg-white/[0.04] border border-white/[0.08]">
+                <div className="flex-1 min-w-0">
+                  <div className="text-[14px] font-semibold text-gray-200">
+                    {st.name}{st.nickname ? <span className="text-[#93c5fd] font-medium"> · {st.nickname}</span> : null}
+                  </div>
+                  <div className="text-xs text-gray-500">{st.totalWeeks} {st.totalWeeks === 1 ? 'week' : 'weeks'} · {st.daysPerWeek} days a week</div>
+                </div>
+                <button
+                  className={`py-2 px-3.5 text-[13px] font-bold border border-[#1d6fe8]/60 text-[#93c5fd] rounded-lg transition-colors shrink-0 ${copying ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-[#1d6fe8]/15'}`}
+                  onClick={() => handleCopy(st)}
+                  disabled={!!copying}
+                >
+                  {copying === st.code ? 'Copying…' : 'Make my copy'}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </Modal>
