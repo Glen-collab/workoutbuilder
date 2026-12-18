@@ -21,10 +21,16 @@ export default function WeekDaySelector({
   const [copyDayMenuOpen, setCopyDayMenuOpen] = useState(false);
   const [insertMenuOpen, setInsertMenuOpen] = useState(false);
   const [addWeeksMenuOpen, setAddWeeksMenuOpen] = useState(false);
+  // "Copy This Day to All Weeks" writes over this day in every other week, earlier ones too.
+  // One stray click in a long periodized program would wipe it, so it asks first (Glen, 2026-12-18).
+  // An in-menu question, not window.confirm: Enter answers a browser confirm (see SaveProgramModal).
+  const [confirmAll, setConfirmAll] = useState(false);
 
   const remainingWeeks = totalWeeks - currentWeek;
 
   const handleCopy = (count) => {
+    if (count === 'all' && !confirmAll) { setConfirmAll(true); return; }
+    setConfirmAll(false);
     setCopyMenuOpen(false);
     if (count === 'all') {
       onCopyAllWeeks();
@@ -66,7 +72,7 @@ export default function WeekDaySelector({
           {remainingWeeks > 0 && (
             <button
               className="w-full px-3 py-2.5 text-[13px] font-semibold bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] text-white border-none rounded-lg cursor-pointer"
-              onClick={() => { setCopyMenuOpen(!copyMenuOpen); setCopyDayMenuOpen(false); setInsertMenuOpen(false); setAddWeeksMenuOpen(false); }}
+              onClick={() => { setCopyMenuOpen(!copyMenuOpen); setConfirmAll(false); setCopyDayMenuOpen(false); setInsertMenuOpen(false); setAddWeeksMenuOpen(false); }}
             >
               Copy Week ▾
             </button>
@@ -123,9 +129,27 @@ export default function WeekDaySelector({
                 Copy This Day to Next 3 Weeks
               </button>
             )}
-            <button className="block w-full px-4 py-2.5 text-sm font-semibold text-[#1d6fe8] bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy('all')}>
-              Copy This Day to All Weeks
-            </button>
+            {!confirmAll ? (
+              <button className="block w-full px-4 py-2.5 text-sm font-semibold text-[#1d6fe8] bg-none border-none text-left cursor-pointer hover:bg-blue-50" onClick={() => handleCopy('all')}>
+                Copy This Day to All Weeks
+              </button>
+            ) : (
+              <div className="px-4 py-3 bg-red-50 border-t border-red-100">
+                <div className="text-sm font-semibold text-red-700">Are you sure?</div>
+                <div className="text-[13px] text-red-700 mt-1">
+                  This replaces Day {currentDay} in all {totalWeeks - 1} other week{totalWeeks - 1 === 1 ? '' : 's'}
+                  {currentWeek > 1 ? ', the weeks before this one too' : ''}. What's on Day {currentDay} there now will be gone.
+                </div>
+                <div className="flex gap-2 mt-2.5">
+                  <button type="button" className="px-3 py-2 text-sm font-semibold text-white bg-red-600 rounded-lg border-none cursor-pointer hover:bg-red-700" onClick={() => handleCopy('all')}>
+                    Yes, copy to all weeks
+                  </button>
+                  <button type="button" className="px-3 py-2 text-sm font-semibold text-gray-700 bg-white rounded-lg border border-gray-300 cursor-pointer hover:bg-gray-50" onClick={() => { setConfirmAll(false); setCopyMenuOpen(false); }}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
