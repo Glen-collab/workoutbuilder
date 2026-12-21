@@ -578,7 +578,7 @@ function BuilderApp({ builderUser, onLogout }) {
           overrideContext={overrideContext}
           overrideSaveStatus={overrideSaveStatus}
           onRevertOverride={overrideContext ? handleRevertOverride : null}
-          onGoToDashboard={handleGoToDashboard}
+          onGoToDashboard={trainer ? null : handleGoToDashboard /* studio owners yes, their trainers no (Glen, 2026-12-21) */}
          
           onExitOverrideMode={overrideContext ? handleExitOverrideMode : null}
           onSaveTravel={overrideContext || builderUser?.studio ? null : handleOpenTravelSave}

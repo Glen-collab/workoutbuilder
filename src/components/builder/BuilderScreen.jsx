@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import WeekDaySelector from './WeekDaySelector';
 import BlockList from './BlockList';
 import PercentageMaxInputs from '../shared/PercentageMaxInputs';
 import SprintPbsPanel from '../shared/SprintPbsPanel';
 import CheckList from './CheckList';
 import DailySummary from './DailySummary';
-import SmartImportModal from './SmartImportModal';
 
 export default function BuilderScreen({
   workoutState,
@@ -44,8 +42,6 @@ export default function BuilderScreen({
     addWeeks,
     toggleDayHidden,
     addBlock,
-    importBlocks,
-    importMultiDay,
     deleteBlock,
     toggleCollapse,
     insertAbove,
@@ -61,7 +57,6 @@ export default function BuilderScreen({
     duplicateSet,
   } = workoutState;
 
-  const [smartImportOpen, setSmartImportOpen] = useState(false);
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-5">
@@ -111,13 +106,7 @@ export default function BuilderScreen({
           </div>
           {/* Equal-sized 2x2 action grid (full width on mobile) */}
           <div className="grid grid-cols-2 gap-2 w-full sm:w-auto">
-            <button
-              onClick={() => setSmartImportOpen(true)}
-              className="w-full px-3 py-2 text-[13px] font-semibold text-center bg-emerald-500 text-white border-none rounded-lg cursor-pointer whitespace-nowrap hover:bg-emerald-600 transition-colors duration-200"
-              title="Paste a workout from anywhere — Claude maps it to your library"
-            >
-              ✨ Smart Import
-            </button>
+            {/* Smart Import removed (Glen, 2026-12-21: "I don't want the smart import any more"). */}
             {onProgressions && (
               <button
                 onClick={onProgressions}
@@ -232,12 +221,12 @@ export default function BuilderScreen({
               </button>
             )}
             {/* Opens dashboard in new tab so builder stays alive */}
-            <button
+            {onGoToDashboard && <button
               className="w-full sm:w-auto py-3.5 px-6 text-[15px] font-semibold bg-transparent text-[#1d6fe8] border-2 border-[#1d6fe8] rounded-xl cursor-pointer hover:bg-[#1d6fe8]/10 transition-colors duration-200"
               onClick={onGoToDashboard}
             >
               Open Dashboard
-            </button>
+            </button>}
             {/* Exit override mode — go back to normal builder */}
             {onExitOverrideMode && (
               <button
@@ -282,15 +271,6 @@ export default function BuilderScreen({
         )}
       </div>
 
-      <SmartImportModal
-        isOpen={smartImportOpen}
-        onClose={() => setSmartImportOpen(false)}
-        currentMaxes={mainMaxes}
-        currentWeek={currentWeek}
-        currentDay={currentDay}
-        onImportSingle={(blocks, mode) => importBlocks(blocks, mode)}
-        onImportMulti={(days, startWeek, startDay, mode) => importMultiDay(days, startWeek, startDay, mode)}
-      />
     </div>
   );
 }
