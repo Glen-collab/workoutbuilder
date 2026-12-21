@@ -5,26 +5,31 @@ import {
   CategoryScale, LinearScale, PointElement, LineElement,
   Title, Tooltip, Legend, Filler,
 } from 'chart.js';
-import { cnsVolumeForProgram } from '../../utils/volumeCalc';
+import { volumeForProgram } from '../../utils/volumeCalc';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
-export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBack }) {
+export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, mainMaxes, onBack }) {
   const [showExplainer, setShowExplainer] = useState(false);
 
   const rows = useMemo(
-    () => cnsVolumeForProgram(allWorkouts, totalWeeks, daysPerWeek),
-    [allWorkouts, totalWeeks, daysPerWeek],
+    () => volumeForProgram(allWorkouts, totalWeeks, daysPerWeek, mainMaxes),
+    [allWorkouts, totalWeeks, daysPerWeek, mainMaxes],
   );
 
   const labels = rows.map((r) => `Wk ${r.week}`);
-  const hasData = rows.some((r) => r.total > 0);
+  const hasData = rows.some((r) => r.lifting > 0 || r.reps > 0 || r.cardioMin > 0 || r.cardioMeters > 0 || r.cardioCal > 0);
+  const notCounted = [...new Set(rows.flatMap((r) => r.notCounted))];
+  const noWeight = [...new Set(rows.flatMap((r) => r.noWeight))];
+  const cardioText = (r) => [r.cardioMin && `${r.cardioMin} min`, r.cardioMeters && `${r.cardioMeters.toLocaleString()} m`,
+    r.cardioCal && `${r.cardioCal} cal`].filter(Boolean).join(' · ') || '—';
 
   const chartData = {
     labels,
     datasets: [
       {
-        label: 'Compound (1.0×)',
+        label: 'Compound lbs',
+        yAxisID: 'y',
         data: rows.map((r) => r.compound),
         borderColor: '#7c3aed',
         backgroundColor: 'rgba(124, 58, 237, 0.15)',
@@ -35,7 +40,8 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
         fill: false,
       },
       {
-        label: 'Auxiliary (0.4×)',
+        label: 'Auxiliary lbs',
+        yAxisID: 'y',
         data: rows.map((r) => r.auxiliary),
         borderColor: '#94a3b8',
         backgroundColor: 'rgba(148, 163, 184, 0.15)',
@@ -46,8 +52,9 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
         fill: false,
       },
       {
-        label: 'Total',
-        data: rows.map((r) => r.total),
+        label: 'Total lbs',
+        yAxisID: 'y',
+        data: rows.map((r) => r.lifting),
         borderColor: '#0f766e',
         backgroundColor: 'rgba(15, 118, 110, 0.10)',
         borderWidth: 2,
@@ -56,6 +63,18 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
         pointHoverRadius: 5,
         tension: 0.35,
         fill: true,
+      },
+      {
+        label: 'Body-weight reps',
+        yAxisID: 'reps',
+        data: rows.map((r) => r.reps),
+        borderColor: '#ea580c',
+        backgroundColor: 'rgba(234, 88, 12, 0.15)',
+        borderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        tension: 0.35,
+        fill: false,
       },
     ],
   };
@@ -69,15 +88,21 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
       title: { display: false },
       tooltip: {
         callbacks: {
-          label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toLocaleString()} lbs`,
+          label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toLocaleString()}`,
         },
       },
     },
     scales: {
       y: {
         beginAtZero: true,
-        title: { display: true, text: 'CNS-weighted volume (lbs)' },
+        title: { display: true, text: 'Pounds lifted' },
         ticks: { callback: (v) => v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v },
+      },
+      reps: {
+        position: 'right',
+        beginAtZero: true,
+        grid: { drawOnChartArea: false },
+        title: { display: true, text: 'Body-weight reps' },
       },
       x: { title: { display: true, text: 'Program week' } },
     },
@@ -93,7 +118,7 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
               Program Volume
             </h2>
             <p className="text-[12px] text-gray-400 m-0">
-              {totalWeeks} weeks &middot; {daysPerWeek} days/week &middot; CNS-weighted reference volume
+              {totalWeeks} weeks &middot; {daysPerWeek} days/week &middot; as written, by the app's rules
             </p>
           </div>
           <div className="flex gap-2">
@@ -139,13 +164,14 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
                 How is this calculated?
               </summary>
               <div className="mt-2 text-[12px] text-gray-600 leading-relaxed space-y-1">
-                <p><b>Reference load:</b> every set assumes 100 lbs, so volume isn't skewed by a client's actual numbers.</p>
-                <p><b>Bucket coefficient:</b></p>
+                <p>Every exercise done as written, counted the same way the app counts a logged workout.</p>
                 <ul className="ml-5 list-disc">
-                  <li><b>Compound (×1.0)</b> — barbell + Push/Pull/Squat/Hinge/Hip. Back squat, bench, deadlift, OHP, rows, cleans, etc.</li>
-                  <li><b>Auxiliary (×0.4)</b> — everything else: dumbbell, machine, cable, isolation, accessories.</li>
+                  <li><b>Pounds</b> only from the weight or % you wrote: weight &times; reps &times; sets (two dumbbells count as both, "each arm" counts both arms).</li>
+                  <li><b>Compound</b> = barbell + Push/Pull/Squat/Hinge/Hip. <b>Auxiliary</b> = everything else. Real pounds, no weighting.</li>
+                  <li><b>Body-weight reps</b>: body-weight work and anything with no weight written. The builder has no body weight to turn your % into pounds.</li>
+                  <li><b>Cardio</b>: the time, distance and calories you wrote, never pounds.</li>
+                  <li><b>Left out</b>: warm-up, mobility and cool-down blocks. Holds, stretches and carries for time or distance are listed below the table.</li>
                 </ul>
-                <p><b>Formula:</b> <code>totalReps × 100 × bucket × qualifier</code>. So 3×10 compound = 3,000 lbs, 3×10 auxiliary = 1,200 lbs, 3×10 DB curl "each arm" = 2,400 lbs.</p>
               </div>
             </details>
 
@@ -155,18 +181,20 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
                 <thead className="bg-gray-50 border-b border-gray-200 text-gray-600">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Week</th>
-                    <th className="px-3 py-2 font-semibold text-right">Compound</th>
-                    <th className="px-3 py-2 font-semibold text-right">Auxiliary</th>
-                    <th className="px-3 py-2 font-semibold text-right">Total</th>
+                    <th className="px-3 py-2 font-semibold text-right">Compound lbs</th>
+                    <th className="px-3 py-2 font-semibold text-right">Auxiliary lbs</th>
+                    <th className="px-3 py-2 font-semibold text-right">Total lbs</th>
                     <th className="px-3 py-2 font-semibold text-right">Δ vs prior</th>
+                    <th className="px-3 py-2 font-semibold text-right">BW reps</th>
+                    <th className="px-3 py-2 font-semibold text-right">Cardio</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r, i) => {
-                    const prior = rows[i - 1]?.total;
+                    const prior = rows[i - 1]?.lifting;
                     const delta = prior == null ? null
-                      : prior === 0 ? (r.total > 0 ? 100 : 0)
-                      : Math.round(((r.total - prior) / prior) * 100);
+                      : prior === 0 ? (r.lifting > 0 ? 100 : 0)
+                      : Math.round(((r.lifting - prior) / prior) * 100);
                     const tone = delta == null ? 'text-gray-400'
                       : delta > 5  ? 'text-emerald-600'
                       : delta < -5 ? 'text-rose-600'
@@ -177,16 +205,29 @@ export default function VolumeView({ allWorkouts, totalWeeks, daysPerWeek, onBac
                         <td className="px-3 py-2 font-semibold text-gray-800">Wk {r.week}</td>
                         <td className="px-3 py-2 text-right tabular-nums text-blue-700">{r.compound.toLocaleString()}</td>
                         <td className="px-3 py-2 text-right tabular-nums text-gray-600">{r.auxiliary.toLocaleString()}</td>
-                        <td className="px-3 py-2 text-right tabular-nums font-semibold text-gray-900">{r.total.toLocaleString()}</td>
+                        <td className="px-3 py-2 text-right tabular-nums font-semibold text-gray-900">{r.lifting.toLocaleString()}</td>
                         <td className={`px-3 py-2 text-right tabular-nums font-semibold ${tone}`}>
                           {delta == null ? '—' : `${arrow} ${Math.abs(delta)}%`}
                         </td>
+                        <td className="px-3 py-2 text-right tabular-nums text-orange-700">{r.reps.toLocaleString()}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-gray-600 whitespace-nowrap">{cardioText(r)}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
+
+            {(noWeight.length > 0 || notCounted.length > 0) && (
+              <div className="mt-4 text-[12px] text-gray-600 space-y-2">
+                {noWeight.length > 0 && (
+                  <p><b>No weight written, counted as reps:</b> {noWeight.join(', ')}. Write a weight (or BW) to count them right.</p>
+                )}
+                {notCounted.length > 0 && (
+                  <p><b>Not counted</b> (time or distance, no reps): {notCounted.join(', ')}.</p>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>

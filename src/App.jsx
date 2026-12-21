@@ -602,6 +602,7 @@ function BuilderApp({ builderUser, onLogout }) {
           allWorkouts={workoutState.getVisibleWorkouts()}
           totalWeeks={workoutState.totalWeeks}
           daysPerWeek={workoutState.daysPerWeek}
+          mainMaxes={workoutState.mainMaxes}
           onBack={() => setScreen('builder')}
         />
       )}

@@ -1,24 +1,18 @@
-// CNS-weighted reference volume.
+// The Volume page (Glen, 2026-12-21: "Let's count it like you suggested").
 //
-// Glen's model: standardize all weights to a 100-lb reference, then weight
-// the result by a CNS coefficient. This lets the coach compare planned
-// volume across weeks, clients, and exercises regardless of actual loads —
-// so you can see wave / deload / build cycles before any client has logged
-// a single workout.
-//
-//   volume = totalReps × 100 × cnsCoefficient × qualifierMultiplier
-//
-// Bucketing is auto-derived from the exercise's existing equipment +
-// movement metadata in exerciseLibrary.js — no per-exercise tagging needed:
-//   compound  (1.0)  → barbell  AND  Push/Pull/Squat/Hinge/Hip
-//   auxiliary (0.4)  → everything else (DB, machine, cable, isolation, …)
-//
-// An exercise may force a bucket via cnsBucket: 'compound' | 'auxiliary'.
+// Each planned exercise is counted by the app's own rules (shared/appRules `volume`, from
+// WorkoutTracker src/rules/metrics.js plannedVolume), so the builder, app and website agree:
+//   * pounds only from the weight or % the coach wrote (two dumbbells count as both);
+//   * warm-up, mobility and cool-down blocks are left out;
+//   * body-weight work (and anything with no weight written) counts as reps, not pounds:
+//     the builder has no body weight to turn the coach's % into pounds;
+//   * cardio is its own time, distance and written calories, never pounds;
+//   * holds, stretches and carries for time or distance aren't counted: listed instead.
+// Pounds are split compound (barbell + Push/Pull/Squat/Hinge/Hip) and auxiliary (the rest), real
+// pounds, no coefficient.
 
 import { exerciseCategories } from '../data/exerciseLibrary';
-
-export const REFERENCE_LOAD = 100;
-export const CNS_COEFFICIENTS = { compound: 1.0, auxiliary: 0.4 };
+import { volume } from '../shared/appRules';
 
 const COMPOUND_MOVEMENTS = new Set(['Push', 'Pull', 'Squat', 'Hinge', 'Hip']);
 
@@ -57,85 +51,50 @@ export function classifyCnsBucket(exerciseOrName) {
   return isBarbell && isCompoundMovement ? 'compound' : 'auxiliary';
 }
 
-const QUALIFIER_MULTIPLIER = {
-  '':                    1,
-  'total':               1,
-  'together':            1,
-  'each':                2,
-  'each arm':            2,
-  'each leg':            2,
-  'each side':           2,
-  'all one arm first':   2,
-  'all one leg first':   2,
-  'x2 combo':            2,
-  'x3 combo':            3,
-  'x4 combo':            4,
-};
+const blank = () => ({ compound: 0, auxiliary: 0, lifting: 0, reps: 0, cardioMin: 0, cardioMeters: 0, cardioCal: 0,
+  notCounted: [], noWeight: [] });
 
-function parseRepsTotal(reps, setsCount) {
-  if (typeof reps === 'number') return reps * (setsCount || 1);
-  if (!reps) return 0;
-  const str = String(reps).trim();
-  if (str.includes(',')) {
-    return str.split(',').reduce((sum, r) => sum + (parseFloat(r.trim()) || 0), 0);
-  }
-  const num = parseFloat(str);
-  return isNaN(num) ? 0 : num * (setsCount || 1);
-}
+function addOnce(list, name) { if (name && !list.includes(name)) list.push(name); }
 
-export function cnsVolumeForExercise(exercise) {
-  if (!exercise) return 0;
-  let totalReps = 0;
-  if (exercise.isPercentageBased && Array.isArray(exercise.sets)) {
-    totalReps = exercise.sets.reduce(
-      (sum, s) => s.isWarmup ? sum : sum + (Number(s.reps) || 0),
-      0,
-    );
-  } else {
-    totalReps = parseRepsTotal(exercise.reps, parseInt(exercise.setsCount, 10) || 1);
-  }
-  if (totalReps === 0) return 0;
-
-  const bucket = classifyCnsBucket(exercise);
-  const coeff  = CNS_COEFFICIENTS[bucket];
-  const qMult  = QUALIFIER_MULTIPLIER[exercise.qualifier || ''] ?? 1;
-
-  return totalReps * REFERENCE_LOAD * coeff * qMult;
-}
-
-export function cnsVolumeForDay(blocks) {
-  let compound = 0, auxiliary = 0;
-  for (const block of (blocks || [])) {
-    if (block.type === 'theme') continue;
-    for (const ex of (block.exercises || [])) {
-      const v = cnsVolumeForExercise(ex);
-      if (v === 0) continue;
-      if (classifyCnsBucket(ex) === 'compound') compound += v;
-      else auxiliary += v;
+export function volumeForDay(blocks, maxes) {
+  const r = blank();
+  let entries = [];
+  try { entries = JSON.parse(volume(JSON.stringify({ blocks: blocks || [], maxes: maxes || {} }))); } catch { return r; }
+  const byName = {};
+  for (const b of (blocks || [])) for (const ex of (b.exercises || [])) if (ex?.name && !byName[ex.name]) byName[ex.name] = ex;
+  for (const e of entries) {
+    if (e.easy) continue;
+    if (e.lifted > 0) {
+      if (classifyCnsBucket(byName[e.name] || e.name) === 'compound') r.compound += e.lifted;
+      else r.auxiliary += e.lifted;
+    } else if (e.reps > 0) {
+      r.reps += e.reps;
+      const ex = byName[e.name] || {};
+      if (!e.body_pct && !/^\s*(bw|bwt|body ?weight)\s*$/i.test(String(ex.weight || '')) && ex.baseMax !== 'bodyweight') addOnce(r.noWeight, e.name);
+    } else if (e.cardio && (e.cardio_sec || e.meters || e.calories)) {
+      r.cardioMin += e.cardio_sec / 60; r.cardioMeters += e.meters; r.cardioCal += e.calories;
+    } else {
+      addOnce(r.notCounted, e.name);
     }
   }
-  return { compound, auxiliary, total: compound + auxiliary };
+  r.lifting = r.compound + r.auxiliary;
+  return r;
 }
 
-export function cnsVolumeForProgram(allWorkouts, totalWeeks, daysPerWeek) {
+export function volumeForProgram(allWorkouts, totalWeeks, daysPerWeek, maxes) {
   const rows = [];
   for (let w = 1; w <= totalWeeks; w++) {
-    let compound = 0, auxiliary = 0;
-    const days = [];
+    const wk = blank();
     for (let d = 1; d <= daysPerWeek; d++) {
-      const blocks = allWorkouts[`${w}-${d}`] || [];
-      const r = cnsVolumeForDay(blocks);
-      compound += r.compound;
-      auxiliary += r.auxiliary;
-      days.push({ day: d, ...r });
+      const blocks = allWorkouts[`${w}-${d}`];
+      if (!blocks) continue;
+      const r = volumeForDay(blocks, maxes);
+      for (const k of ['compound', 'auxiliary', 'lifting', 'reps', 'cardioMin', 'cardioMeters', 'cardioCal']) wk[k] += r[k];
+      r.notCounted.forEach((n) => addOnce(wk.notCounted, n));
+      r.noWeight.forEach((n) => addOnce(wk.noWeight, n));
     }
-    rows.push({
-      week: w,
-      compound: Math.round(compound),
-      auxiliary: Math.round(auxiliary),
-      total: Math.round(compound + auxiliary),
-      days,
-    });
+    for (const k of ['compound', 'auxiliary', 'lifting', 'reps', 'cardioMin', 'cardioMeters', 'cardioCal']) wk[k] = Math.round(wk[k]);
+    rows.push({ week: w, ...wk });
   }
   return rows;
 }
