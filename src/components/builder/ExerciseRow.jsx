@@ -647,6 +647,8 @@ export default function ExerciseRow({
                   placeholder="40"
                   units={DISTANCE_UNITS}
                 />
+                {/* Glen, 2026-12-21: an Assault Bike in a superset had no calories box. */}
+                <FieldInput label="Calories" value={exercise.calories} onChange={(v) => onUpdate({ calories: v })} placeholder="20" width="64px" />
                 <FieldInput label="Rest" value={exercise.rest} onChange={(v) => onUpdate({ rest: v })} placeholder="90s" width="64px" />
                 <TargetRpeField value={exercise.targetRpe} onChange={(v) => onUpdate({ targetRpe: v })} />
                 <button
